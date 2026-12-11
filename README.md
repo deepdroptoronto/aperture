@@ -7,7 +7,8 @@
 
 *Part of the Angel Armor Legacy. Open-sourced by DeepDrop Software Inc. · Created by Angel.*
 
-[![License: MIT + TM](https://img.shields.io/badge/License-MIT%20%2B%20Trademark-yellow.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Trademark: DeepDrop](./TRADEMARK.md)](./TRADEMARK.md)
 [![Pattern v1.0](https://img.shields.io/badge/Pattern-v1.0-brightgreen.svg)]()
 [![Node 18+](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)]()
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)]()
@@ -302,4 +303,7 @@ src/
 
 ## License
 
-MIT + Common-Law Trademark Notice — see [LICENSE](./LICENSE). Forks are welcome, under a different name.
+The code is released under the [MIT License](./LICENSE).
+The names "Angel Armor", "Aperture Cassette Gateway" and "DeepDrop" are common-law trademarks of DeepDrop Software Inc. The MIT License does not grant trademark rights.
+See [TRADEMARK.md](./TRADEMARK.md) for the mark rules.
+Forks are welcome, under a different name.

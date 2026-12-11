@@ -5,12 +5,12 @@ Engine", "Gold Kernel", "Silver Cop", "Copper Worker", and any confusingly
 similar names or marks (the "Marks") are claimed as common-law trademarks of
 **DeepDrop Software Inc.** Registration is pending.
 
-The authoritative legal text is [LICENSE](./LICENSE); this file summarises the
-mark policy and records where to ask for permission.
+The MIT licence in [LICENSE](./LICENSE) covers the source code only. It does
+not grant any right to use the Marks. This file states the mark rules.
 
 ## What you may do
 
-- Fork the Pattern and modify it under the MIT terms in `LICENSE`.
+- Fork the code and modify it under the MIT terms in `LICENSE`.
 - Refer to the project by name when describing unmodified copies, for example
   "built on Aperture Cassette Gateway".
 
@@ -23,4 +23,4 @@ mark policy and records where to ask for permission.
 ## Contact
 
 Licensing, trademark permission, and security enquiries:
-**deepdropsoftware@gmail.com**
+**deepdropsoftware@gmail.com**.

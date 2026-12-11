@@ -84,6 +84,14 @@ mkdirSync(stagedPackage, { recursive: true });
 
 cpSync(packageJsonPath, path.join(stagedPackage, 'package.json'));
 cpSync(path.join(packageDir, 'README.md'), path.join(stagedPackage, 'README.md'));
+// The licence travels with the code: MIT text plus the mark rules.
+for (const legal of ['LICENSE', 'TRADEMARK.md']) {
+  const source = path.join(repoRoot, legal);
+  if (!existsSync(source)) {
+    fail(`cannot find ${legal} at the repository root; every distribution must carry it`);
+  }
+  cpSync(source, path.join(stagedPackage, legal));
+}
 cpSync(srcDir, path.join(stagedPackage, 'src'), { recursive: true });
 
 try {

@@ -120,4 +120,11 @@ npm run export:ui
 ```
 
 This validates the package (no stray dependencies, no imports from the engine)
-and writes `dist/angel-armor-ui-1.0.0.tar.gz`.
+and writes `dist/angel-armor-ui-1.0.0.tar.gz`. The tarball includes `LICENSE`
+and `TRADEMARK.md` from the repository root.
+
+## License
+
+The code is released under the [MIT License](../../LICENSE).
+The names "Angel Armor", "Aperture Cassette Gateway" and "DeepDrop" are common-law trademarks of DeepDrop Software Inc. The MIT License does not grant trademark rights.
+See [TRADEMARK.md](../../TRADEMARK.md) for the mark rules.

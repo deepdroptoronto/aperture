@@ -1,30 +1,26 @@
-MIT License with Common-Law Trademark Notice
+MIT License
 
 Copyright (c) 2026 DeepDrop Software Inc.
 Created by Angel Trejo Sotomayor.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Pattern"), to deal
-in the Pattern without restriction, including without limitation the rights
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Pattern, and to permit persons to whom the Pattern is furnished
-to do so, subject to the following conditions:
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Pattern.
+copies or substantial portions of the Software.
 
---- TRADEMARK NOTICE ---
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-The names "Angel Armor", "Aperture Cassette Gateway", "DeepDrop", 
-"Platinum Engine", "Gold Kernel", "Silver Cop", "Copper Worker", and any 
-confusingly similar names or marks (the "Marks") are claimed as common-law 
-trademarks of DeepDrop Software Inc. Registration is pending. 
+---
 
-You MAY fork this Pattern, provided you do not use the Marks in the name of 
-your fork, your product, or your company without written permission. 
-
-Licensing and trademark permission enquiries: deepdropsoftware@gmail.com
-
---- END TRADEMARK NOTICE ---
-
-THE PATTERN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+Trademarks are not licensed by this file. See TRADEMARK.md.
