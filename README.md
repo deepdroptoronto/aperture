@@ -170,6 +170,8 @@ Add or remove cassettes without rebuilding the core. The separation is enforced:
 
 The `jarvis` cassette shipped here is a **demonstration**: deterministic string assembly, no model calls, no network, no credentials. It is **not** the JARVIS edition. It was renamed from `harvey`; `POST /cassettes/harvey/draft` still works as a deprecated alias and answers with `"cassette": "jarvis"`.
 
+**Aperture Vault.** The production Harvey used in Aperture Vault is not in this repository and is **not** covered by the MIT License. It needs a commercial licence from DeepDrop Software Inc. Do not treat the demonstration cassette as the product, and do not assume that the Enterprise Harvey comes from this source tree.
+
 ## What is actually enforced
 
 | Promise | Mechanism | Covered by |
