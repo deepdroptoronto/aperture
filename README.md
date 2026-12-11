@@ -7,7 +7,7 @@
 **DeepDrop Software Inc. presents ANGEL ARMOR LEGACY**
 
 <p align="center">
-  <img src="assets/storefront/family-banner.png" width="860" alt="Angel Armor Legacy family banner: the APERTURE, JARVIS and LEGACY V3 edition logos">
+  <img src="assets/storefront/family-banner.png" width="880" alt="Angel Armor Legacy family banner: the APERTURE, JARVIS and LEGACY V3 edition logos">
 </p>
 
 *One product family. Three editions.*
@@ -18,14 +18,11 @@
 
 *Open-sourced by DeepDrop Software Inc.*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Trademark: DeepDrop Software](https://img.shields.io/badge/Trademark-DeepDrop%20Software-blue.svg)](./TRADEMARK.md)
-[![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)](https://github.com/deepdroptoronto/aperture/releases/tag/v1.0.0)
-![Node 18+](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-[![CI](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE) [![Trademark: DeepDrop Software](https://img.shields.io/badge/Trademark-DeepDrop%20Software-blue.svg)](./TRADEMARK.md) [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)](https://github.com/deepdroptoronto/aperture/releases/tag/v1.0.0) ![Node 18+](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white) [![CI](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml)
 
-**Editions:** [APERTURE](#edition-1--aperture--free-and-open-source) · [JARVIS](#edition-2--jarvis--professional-and-commercial) · [LEGACY V3](#edition-3--legacy-v3--premium-and-enterprise)
+<br>
+
+[![APERTURE — Free and Open Source](https://img.shields.io/badge/APERTURE-Free_%2F_Open_Source-2878D0?style=for-the-badge&labelColor=1b5597)](#edition-1--aperture--free-and-open-source) [![JARVIS — Professional and Commercial](https://img.shields.io/badge/JARVIS-Professional_%2F_Commercial-D6A32A?style=for-the-badge&labelColor=9c7520)](#edition-2--jarvis--professional-and-commercial) [![LEGACY V3 — Premium and Enterprise](https://img.shields.io/badge/LEGACY_V3-Premium_%2F_Enterprise-8756C5?style=for-the-badge&labelColor=5f3b91)](#edition-3--legacy-v3--premium-and-enterprise)
 
 <br>
 
@@ -33,92 +30,101 @@
 
 ---
 
-## What is Angel Armor Legacy?
+## Three editions. One engine.
 
-**Angel Armor Legacy** is the software product family of DeepDrop Software Inc. Every edition is built on one idea: a small, stable core stays in memory, and plug-in pieces ("Cassettes") wake only when a request needs them and cost nothing while they sleep.
+**Angel Armor Legacy** is the software product family of DeepDrop Software Inc. A small, stable core stays in memory; plug-in pieces (**Cassettes**) wake only when a request needs them, and cost nothing while they sleep.
 
-Three editions share one identity and one architecture, and are sold differently. **This repository is APERTURE**, the free, open-source implementation.
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <a href="#edition-1--aperture--free-and-open-source"><img src="assets/storefront/aperture-logo.png" width="150" alt="APERTURE edition logo"></a><br><br>
-      <b>1. APERTURE — B1</b><br>
-      <sub>Free and Open Source Edition</sub>
-    </td>
-    <td align="center" width="33%">
-      <a href="#edition-2--jarvis--professional-and-commercial"><img src="assets/storefront/jarvis-logo.png" width="150" alt="JARVIS edition logo"></a><br><br>
-      <b>2. JARVIS — B2</b><br>
-      <sub>Professional and Commercial Edition</sub>
-    </td>
-    <td align="center" width="33%">
-      <a href="#edition-3--legacy-v3--premium-and-enterprise"><img src="assets/storefront/legacy-v3-logo.png" width="150" alt="LEGACY V3 edition logo"></a><br><br>
-      <b>3. LEGACY V3 — B3</b><br>
-      <sub>Premium and Enterprise Edition</sub>
-    </td>
-  </tr>
-</table>
-
-## The three editions
+All three editions share that design. They differ in licence, scale and support. **This repository is APERTURE**, the free, open-source implementation.
 
 <a id="edition-1--aperture--free-and-open-source"></a>
 
-### 1. APERTURE — B1 — Free and Open Source
+## 1. APERTURE — Free and Open Source
 
-![APERTURE — Free / Open Source](https://img.shields.io/badge/APERTURE-Free_%2F_Open_Source-2878D0?style=flat-square&labelColor=2878D0)
+<table>
+  <tr>
+    <td width="24%" align="center" valign="top">
+      <img src="assets/storefront/aperture-logo.png" width="190" alt="APERTURE edition logo">
+    </td>
+    <td valign="middle">
 
-> **The technical foundation of the family.** MIT licensed. Pay nothing, read everything.
+![APERTURE — Free / Open Source](https://img.shields.io/badge/APERTURE-B1-2878D0?style=flat-square&labelColor=2878D0)
+
+**The foundation. Blue. Free, MIT licensed, yours to run.**
+
+The complete working engine, with nothing hidden behind a licence.
 
 - **Runtime:** Node.js 18 or newer, Express 4 and TypeScript, in one process. No API keys, no account, no network access at boot.
-- **Its own cassette plugin system**, with its own runtime, contract and manifest. This repository ships **two** demonstration cassettes: `jarvis` and `ledger`.
-- **Its own Gold and Silver kernels**, plus the Platinum and Copper tiers: all four are implemented here and covered by tests.
-- **Its own benchmark and its own premortem**, in full at [Premortem](#premortem).
+- **Cassette plugin system:** its own runtime, contract and manifest, with **two** demonstration cassettes (`jarvis`, `ledger`).
+- **All four tiers implemented:** Platinum, Gold, Silver and Copper, covered by tests.
+- **Its own benchmark and premortem**, honest and reproducible.
 
-**Not included:** the JARVIS integration kit, the JARVIS language bridge, and commercial support. Within the MIT licence you may use, study, adapt and redistribute APERTURE, including in commercial work.
+*Not included: the JARVIS integration kit, the JARVIS language bridge, commercial support.*
+
+</td>
+  </tr>
+</table>
 
 <a id="edition-2--jarvis--professional-and-commercial"></a>
 
-### 2. JARVIS — B2 — Professional and Commercial
+## 2. JARVIS — Professional and Commercial
 
-![JARVIS — Professional / Commercial](https://img.shields.io/badge/JARVIS-Professional_%2F_Commercial-D6A32A?style=flat-square&labelColor=D6A32A)
+<table>
+  <tr>
+    <td width="24%" align="center" valign="top">
+      <img src="assets/storefront/jarvis-logo.png" width="190" alt="JARVIS edition logo">
+    </td>
+    <td valign="middle">
 
-> **The professional edition, built for real projects.** One year. Your teams, your projects, your languages.
+![JARVIS — Professional / Commercial](https://img.shields.io/badge/JARVIS-B2-D6A32A?style=flat-square&labelColor=D6A32A)
 
-JARVIS is a separate product, not APERTURE under another name.
+**The professional edition. Gold. One year, your projects, your languages.**
 
-- **A four-cassette plugin system** (company design; not in this repository).
-- **Its own Gold and Silver kernels**, with higher capability than the APERTURE kernels, plus its own Platinum and Copper tiers.
-- **Its own benchmark and performance evidence.**
-- **A project integration kit:** the wiring, conventions and adapters that mount Angel Armor in your project.
-- **A language bridge inside that kit**, so services in **Rust**, **Python** and other supported languages can call the cassettes.
+A separate product, not APERTURE under another name.
+
+- **Four-cassette plugin system** of its own (company design).
+- **Its own Gold and Silver kernels**, with higher capability than APERTURE's.
+- **A project integration kit:** the wiring and adapters that mount Angel Armor in your project.
+- **A language bridge in that kit**, so **Rust**, **Python** and other services can call the cassettes.
 - **One annual subscription**, with a stated project and seat allowance.
 
-**Kit and bridge are not the same thing.** The kit is the whole package; the bridge is one part of it, for non-Node services. A Node-only project can use the kit without the bridge.
+*Kit and bridge differ: the kit is the whole package, the bridge is its non-Node part.*
 
-> **Status.** This is the company's product design. The JARVIS source is not in this repository and nothing about it was inspected or tested here.
+> **Status.** Company product design. The JARVIS source is not in this repository, and nothing about it was inspected or tested here.
+
+</td>
+  </tr>
+</table>
 
 <a id="edition-3--legacy-v3--premium-and-enterprise"></a>
 
-### 3. LEGACY V3 — B3 — Premium and Enterprise
+## 3. LEGACY V3 — Premium and Enterprise
 
-![LEGACY V3 — Premium / Enterprise](https://img.shields.io/badge/LEGACY_V3-Premium_%2F_Enterprise-8756C5?style=flat-square&labelColor=8756C5)
+<table>
+  <tr>
+    <td width="24%" align="center" valign="top">
+      <img src="assets/storefront/legacy-v3-logo.png" width="190" alt="LEGACY V3 edition logo">
+    </td>
+    <td valign="middle">
 
-> **The complete edition.** The JARVIS foundation, enterprise capability, the widest language support, and DeepDiagnose Beta at no extra charge.
+![LEGACY V3 — Premium / Enterprise](https://img.shields.io/badge/LEGACY_V3-B3-8756C5?style=flat-square&labelColor=8756C5)
 
-- **Its own enterprise cassette architecture**, built on the JARVIS foundation.
+**The complete edition. Purple. Enterprise scale, widest reach.**
+
+Everything in JARVIS, built out for large organisations.
+
+- **Enterprise cassette architecture**, on the JARVIS foundation.
 - **Expanded language support**, wider than the JARVIS bridge.
 - **Larger project and seat allowances** than JARVIS.
-- **Its own performance evidence**, plus the integration kit and language bridge in the enterprise configuration.
-- **A diagnostic cassette and package for DeepDiagnose**, included in the subscription.
+- **Its own performance evidence**, plus the kit and bridge in enterprise configuration.
+- **DeepDiagnose Beta included at no extra charge** — a separate product with its own source and licence.
 
-| 🩺 **DeepDiagnose Beta is included at no extra charge** |
-|:---|
-| Every LEGACY V3 subscription includes **DeepDiagnose Beta** as a companion. It is part of the subscription, not a separate purchase. |
-| DeepDiagnose is a **separate product with its own identity, source, repository and licence**. It is not merged into the APERTURE engine and not built into this repository. |
+> **Status.** Company product design. The LEGACY V3 and DeepDiagnose source are not in this repository, and nothing about them was inspected or tested here.
 
-> **Status.** This is the company's product design. The LEGACY V3 and DeepDiagnose source are not in this repository and nothing about them was inspected or tested here.
+</td>
+  </tr>
+</table>
 
-### Compare the editions
+## Compare the editions
 
 | | ![APERTURE B1](https://img.shields.io/badge/APERTURE-B1-2878D0?style=flat-square&labelColor=2878D0) | ![JARVIS B2](https://img.shields.io/badge/JARVIS-B2-D6A32A?style=flat-square&labelColor=D6A32A) | ![LEGACY V3 B3](https://img.shields.io/badge/LEGACY_V3-B3-8756C5?style=flat-square&labelColor=8756C5) |
 |---|---|---|---|
@@ -135,9 +141,9 @@ JARVIS is a separate product, not APERTURE under another name.
 
 ---
 
-## The four-tier armor
+## How the engine works
 
-Every Node.js plugin system has the same flaw: **memory bloat**. Plugins load into RAM and stay there. Angel Armor answers with four immutable tiers:
+Every Node.js plugin system has the same flaw: **memory bloat**. Plugins load into RAM and stay there. Angel Armor answers with four immutable tiers. They are **engine components, not editions**, and all three editions share the design. **Four is the number of tiers, not cassettes.**
 
 | Tier | Role | What it does |
 |---|---|---|
@@ -146,9 +152,15 @@ Every Node.js plugin system has the same flaw: **memory bloat**. Plugins load in
 | 🥈 **Silver Cop** | The traffic manager | Reads RSS, sheds traffic *before* body parsing, caps client slots and rate, triggers LIFO teardown. |
 | 🥉 **Copper Workers** | The business logic | The cassettes. Wake, work, sleep. No tracking code. |
 
-These tiers are **engine components, not editions**, and all three editions share the design. **Four is the number of tiers, not cassettes.** Each tier may only do what its metal stands for; the Platinum Engine wires them in one fixed order. The full mapping, including what each tier is forbidden to do, is in [ARCHITECTURE.md](./ARCHITECTURE.md).
-
 ![Angel Armor four-tier diagram: client request, Platinum engine, Silver Cop admission, Gold Kernel route proof, Copper cassette, response and teardown, then the cassette lifecycle from cold to evicted](docs/architecture.svg)
+
+The full mapping, including what each tier is forbidden to do, is in [ARCHITECTURE.md](./ARCHITECTURE.md).
+
+---
+
+## Engineering reference
+
+The rest of this page is the working documentation for APERTURE: how to run it, extend it and measure it.
 
 ## Cassettes are plugins
 
