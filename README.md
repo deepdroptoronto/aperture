@@ -6,12 +6,9 @@
 
 **DeepDrop Software Inc. presents ANGEL ARMOR LEGACY**
 
-<!-- Family banner pending: place the approved file at
-     assets/storefront/family-banner.png and restore this block.
 <p align="center">
-  <img src="assets/storefront/family-banner.png" width="860" alt="Angel Armor Legacy family banner">
+  <img src="assets/storefront/family-banner.png" width="860" alt="Angel Armor Legacy family banner: the APERTURE, JARVIS and LEGACY V3 edition logos">
 </p>
--->
 
 <p align="center">
   <sub>One product family. Three editions.</sub>
