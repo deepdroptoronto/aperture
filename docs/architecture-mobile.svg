@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1340" viewBox="0 0 700 1340" role="img" aria-labelledby="m-title m-desc">
+<title id="m-title">Angel Armor Legacy — the four-tier armor</title>
+<desc id="m-desc">A mobile view of the four tiers: Platinum engine, Silver Cop, Gold Kernel and Copper Worker, with the cassette lifecycle.</desc>
+<rect width="700" height="1340" fill="#0b0d11"/>
+<text x="36" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#9aa4b2">ANGEL ARMOR LEGACY  ·  APERTURE EDITION</text>
+<text x="36" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="bold" fill="#f8fafc">The four-tier armor</text>
+<text x="36" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#9aa4b2">Wiring order, top to bottom. Enforced in code.</text>
+<line x1="36" y1="136" x2="664" y2="136" stroke="#2a3140" stroke-width="2"/>
+<rect x="150" y="158" width="400" height="54" rx="27" fill="#141a26" stroke="#2a3140" stroke-width="2"/>
+<text x="350" y="192" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" fill="#f8fafc" text-anchor="middle">CLIENT  →  POST /cassettes/jarvis/draft</text>
+<line x1="350" y1="212" x2="350" y2="236" stroke="#f8fafc" stroke-width="2"/>
+<polygon points="350,246 342,232 358,232" fill="#f8fafc"/>
+<rect x="36" y="250" width="628" height="170" rx="14" fill="#0f1218" stroke="#2a3140" stroke-width="2"/>
+<rect x="36" y="250" width="8" height="170" rx="4" fill="#cbd5e1"/>
+<text x="64" y="288" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#f8fafc">PLATINUM ENGINE</text>
+<text x="636" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#cbd5e1" text-anchor="end">IMMUTABLE CORE</text>
+<text x="64" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Express app, database and auth wiring.</text>
+<text x="64" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Core routes: /health · /stats · /__aperture/proof.</text>
+<text x="64" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Wires the tiers in one fixed order.</text>
+<text x="64" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Never loads cassette code.</text>
+<line x1="350" y1="420" x2="350" y2="444" stroke="#f8fafc" stroke-width="2"/>
+<polygon points="350,454 342,440 358,440" fill="#f8fafc"/>
+<text x="366" y="444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#9aa4b2">ADMITTED</text>
+<rect x="36" y="460" width="628" height="170" rx="14" fill="#0f1218" stroke="#2a3140" stroke-width="2"/>
+<rect x="36" y="460" width="8" height="170" rx="4" fill="#94a3b8"/>
+<text x="64" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#f8fafc">SILVER COP</text>
+<text x="636" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#94a3b8" text-anchor="end">TRAFFIC MANAGER</text>
+<text x="64" y="532" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Mounted above express.json().</text>
+<text x="64" y="562" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Samples RSS against the 224 MiB budget.</text>
+<text x="64" y="592" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Caps in-flight and per-client rate.</text>
+<text x="64" y="622" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Sheds 503 before the body is parsed.</text>
+<line x1="350" y1="630" x2="350" y2="654" stroke="#f8fafc" stroke-width="2"/>
+<polygon points="350,664 342,650 358,650" fill="#f8fafc"/>
+<text x="366" y="654" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#9aa4b2">MATCHED</text>
+<rect x="36" y="670" width="628" height="170" rx="14" fill="#0f1218" stroke="#2a3140" stroke-width="2"/>
+<rect x="36" y="670" width="8" height="170" rx="4" fill="#eab308"/>
+<text x="64" y="708" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#f8fafc">GOLD KERNEL</text>
+<text x="636" y="706" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#eab308" text-anchor="end">SECURITY ELITE</text>
+<text x="64" y="742" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Mounts every cassette route from the manifest.</text>
+<text x="64" y="772" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Proves the finished router before listen().</text>
+<text x="64" y="802" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">Refuses boot on a rogue or unowned route.</text>
+<line x1="350" y1="840" x2="350" y2="864" stroke="#f8fafc" stroke-width="2"/>
+<polygon points="350,874 342,860 358,860" fill="#f8fafc"/>
+<text x="366" y="864" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#9aa4b2">WAKEN</text>
+<rect x="36" y="880" width="628" height="170" rx="14" fill="#0f1218" stroke="#2a3140" stroke-width="2"/>
+<rect x="36" y="880" width="8" height="170" rx="4" fill="#c2703a"/>
+<text x="64" y="918" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" fill="#f8fafc">COPPER WORKER</text>
+<text x="636" y="916" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#c2703a" text-anchor="end">BUSINESS LOGIC</text>
+<text x="64" y="952" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">require() on first use — cold costs zero bytes.</text>
+<text x="64" y="982" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">handle(payload) — no access to the app.</text>
+<text x="64" y="1012" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#9aa4b2">teardown() once, then the module is evicted.</text>
+<rect x="36" y="1070" width="628" height="56" rx="10" fill="#121722" stroke="#2a3140" stroke-width="1"/>
+<rect x="36" y="1070" width="6" height="56" rx="3" fill="#f8fafc"/>
+<text x="58" y="1094" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#f8fafc">RESPONSE</text>
+<text x="58" y="1114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#9aa4b2">{ cassette, result } · 500 cassette_failed · 502 cassette_contract</text>
+<rect x="36" y="1136" width="628" height="56" rx="10" fill="#121722" stroke="#2a3140" stroke-width="1"/>
+<rect x="36" y="1136" width="6" height="56" rx="3" fill="#c2703a"/>
+<text x="58" y="1160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#c2703a">TEARDOWN</text>
+<text x="58" y="1180" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#9aa4b2">Idle, memory pressure or shutdown: once, LIFO, then cache eviction</text>
+<text x="36" y="1224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc">A plugin you never woke up costs zero bytes.</text>
+<text x="36" y="1264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#9aa4b2">CASSETTE LIFECYCLE</text>
+<text x="36" y="1290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" fill="#f8fafc">COLD  →  WAKE  →  WORK  →  SLEEP  →  EVICT</text>
+<text x="36" y="1324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa4b2">Only two demo cassettes ship here: jarvis (offline mockup) and ledger.</text>
+</svg>

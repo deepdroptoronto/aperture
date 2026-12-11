@@ -8,3 +8,7 @@ dist/
 # Private Angel Armor Legacy materials (B1/B2/B3). Never commit or push.
 private/
 *.zip
+
+# Artwork drop: raw pictures stay out of Git until they are installed.
+assets/storefront/incoming/*
+!assets/storefront/incoming/README.md

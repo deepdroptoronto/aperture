@@ -1,34 +1,50 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
-<br>
+<p align="center">
+  <img src="assets/storefront/family-banner.png" width="100%" alt="Angel Armor Legacy family banner: the APERTURE, JARVIS and LEGACY V3 edition logos">
+</p>
+
+<sub><b>DEEPDROP SOFTWARE INC.</b></sub>
 
 # ANGEL ARMOR LEGACY™
 
-**DeepDrop Software Inc. presents ANGEL ARMOR LEGACY**
+**One product family. Three editions.**
 
-<p align="center">
-  <img src="assets/storefront/family-banner.png" width="880" alt="Angel Armor Legacy family banner: the APERTURE, JARVIS and LEGACY V3 edition logos">
-</p>
-
-*One product family. Three editions.*
-
-*A software product family for memory-bounded applications.*
-
-> *"In the legend, the Saints don armor made of divine metals to protect the world from collapse. In Node.js, your server is under siege from memory bloat. **Angel Armor** is the divine armor for your application. It is built in four tiers, each with a sacred duty. The absolute law of the armor: a plugin you never woke up costs zero bytes."*
-
-*Open-sourced by DeepDrop Software Inc.*
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE) [![Trademark: DeepDrop Software](https://img.shields.io/badge/Trademark-DeepDrop%20Software-blue.svg)](./TRADEMARK.md) [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)](https://github.com/deepdroptoronto/aperture/releases/tag/v1.0.0) ![Node 18+](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white) [![CI](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml)
-
-<br>
+<sub><i>A software product family for memory-bounded applications.</i></sub>
 
 [![APERTURE — Free and Open Source](https://img.shields.io/badge/APERTURE-Free_%2F_Open_Source-2878D0?style=for-the-badge&labelColor=1b5597)](#edition-1--aperture--free-and-open-source) [![JARVIS — Professional and Commercial](https://img.shields.io/badge/JARVIS-Professional_%2F_Commercial-D6A32A?style=for-the-badge&labelColor=9c7520)](#edition-2--jarvis--professional-and-commercial) [![LEGACY V3 — Premium and Enterprise](https://img.shields.io/badge/LEGACY_V3-Premium_%2F_Enterprise-8756C5?style=for-the-badge&labelColor=5f3b91)](#edition-3--legacy-v3--premium-and-enterprise)
 
-<br>
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE) [![Trademark: DeepDrop Software](https://img.shields.io/badge/Trademark-DeepDrop%20Software-blue.svg)](./TRADEMARK.md) [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)](https://github.com/deepdroptoronto/aperture/releases/tag/v1.0.0) ![Node 18+](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white) [![CI](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml)
+
+<p align="center">
+  <a href="#edition-1--aperture--free-and-open-source"><strong>Explore the editions »</strong></a>
+  &middot; <a href="#compare-the-editions">Compare</a>
+  &middot; <a href="#architecture">Architecture</a>
+  &middot; <a href="#quick-start">Quick start</a>
+  &middot; <a href="#licence">Licence</a>
+</p>
+
+<sub><i>Open-sourced by DeepDrop Software Inc.</i></sub>
 
 </div>
 
----
+<details>
+<summary><b>Contents</b></summary>
+
+- [The family](#family)
+- [APERTURE](#edition-1--aperture--free-and-open-source)
+- [JARVIS](#edition-2--jarvis--professional-and-commercial)
+- [LEGACY V3](#edition-3--legacy-v3--premium-and-enterprise)
+- [Compare the editions](#compare-the-editions)
+- [Architecture](#architecture)
+- [Developer reference](#developer-reference)
+- [Licence, trademark and contact](#licence)
+
+</details>
+
+<a id="family"></a>
 
 ## Three editions. One engine.
 
@@ -36,20 +52,27 @@
 
 All three editions share that design. They differ in licence, scale and support. **This repository is APERTURE**, the free, open-source implementation.
 
+> *"In the legend, the Saints don armor made of divine metals to protect the world from collapse. In Node.js, your server is under siege from memory bloat. **Angel Armor** is the divine armor for your application. It is built in four tiers, each with a sacred duty. The absolute law of the armor: a plugin you never woke up costs zero bytes."*
+
+<p align="center"><img src="assets/storefront/family-rule.svg" width="100%" alt=""></p>
+
 <a id="edition-1--aperture--free-and-open-source"></a>
 
-## 1. APERTURE — Free and Open Source
+## 1 · APERTURE
 
 <table>
   <tr>
-    <td width="24%" align="center" valign="top">
-      <img src="assets/storefront/aperture-logo.png" width="190" alt="APERTURE edition logo">
+    <td width="40%" align="center" valign="middle">
+      <img src="assets/storefront/aperture-logo.png" width="220" alt="APERTURE edition logo">
     </td>
     <td valign="middle">
+      <p><img src="https://img.shields.io/badge/B1-Free_%2F_Open_Source-2878D0?style=flat-square&amp;labelColor=1b5597" alt="APERTURE — Free / Open Source (B1)"></p>
+      <p><b>The foundation. Blue. Free, MIT licensed, yours to run.</b></p>
+    </td>
+  </tr>
+</table>
 
-![APERTURE — Free / Open Source](https://img.shields.io/badge/APERTURE-B1-2878D0?style=flat-square&labelColor=2878D0)
-
-**The foundation. Blue. Free, MIT licensed, yours to run.**
+<p align="center"><img src="assets/storefront/rule-aperture.svg" width="100%" alt=""></p>
 
 The complete working engine, with nothing hidden behind a licence.
 
@@ -60,24 +83,23 @@ The complete working engine, with nothing hidden behind a licence.
 
 *Not included: the JARVIS integration kit, the JARVIS language bridge, commercial support.*
 
-</td>
-  </tr>
-</table>
-
 <a id="edition-2--jarvis--professional-and-commercial"></a>
 
-## 2. JARVIS — Professional and Commercial
+## 2 · JARVIS
 
 <table>
   <tr>
-    <td width="24%" align="center" valign="top">
-      <img src="assets/storefront/jarvis-logo.png" width="190" alt="JARVIS edition logo">
+    <td width="40%" align="center" valign="middle">
+      <img src="assets/storefront/jarvis-logo.png" width="220" alt="JARVIS edition logo">
     </td>
     <td valign="middle">
+      <p><img src="https://img.shields.io/badge/B2-Professional_%2F_Commercial-D6A32A?style=flat-square&amp;labelColor=9c7520" alt="JARVIS — Professional / Commercial (B2)"></p>
+      <p><b>The professional edition. Gold. One year, your projects, your languages.</b></p>
+    </td>
+  </tr>
+</table>
 
-![JARVIS — Professional / Commercial](https://img.shields.io/badge/JARVIS-B2-D6A32A?style=flat-square&labelColor=D6A32A)
-
-**The professional edition. Gold. One year, your projects, your languages.**
+<p align="center"><img src="assets/storefront/rule-jarvis.svg" width="100%" alt=""></p>
 
 A separate product, not APERTURE under another name.
 
@@ -91,24 +113,23 @@ A separate product, not APERTURE under another name.
 
 > **Status.** Company product design. The JARVIS source is not in this repository, and nothing about it was inspected or tested here.
 
-</td>
-  </tr>
-</table>
-
 <a id="edition-3--legacy-v3--premium-and-enterprise"></a>
 
-## 3. LEGACY V3 — Premium and Enterprise
+## 3 · LEGACY V3
 
 <table>
   <tr>
-    <td width="24%" align="center" valign="top">
-      <img src="assets/storefront/legacy-v3-logo.png" width="190" alt="LEGACY V3 edition logo">
+    <td width="40%" align="center" valign="middle">
+      <img src="assets/storefront/legacy-v3-logo.png" width="220" alt="LEGACY V3 edition logo">
     </td>
     <td valign="middle">
+      <p><img src="https://img.shields.io/badge/B3-Premium_%2F_Enterprise-8756C5?style=flat-square&amp;labelColor=5f3b91" alt="LEGACY V3 — Premium / Enterprise (B3)"></p>
+      <p><b>The complete edition. Purple. Enterprise scale, widest reach.</b></p>
+    </td>
+  </tr>
+</table>
 
-![LEGACY V3 — Premium / Enterprise](https://img.shields.io/badge/LEGACY_V3-B3-8756C5?style=flat-square&labelColor=8756C5)
-
-**The complete edition. Purple. Enterprise scale, widest reach.**
+<p align="center"><img src="assets/storefront/rule-legacy-v3.svg" width="100%" alt=""></p>
 
 Everything in JARVIS, built out for large organisations.
 
@@ -120,11 +141,11 @@ Everything in JARVIS, built out for large organisations.
 
 > **Status.** Company product design. The LEGACY V3 and DeepDiagnose source are not in this repository, and nothing about them was inspected or tested here.
 
-</td>
-  </tr>
-</table>
+<a id="compare-the-editions"></a>
 
 ## Compare the editions
+
+One architecture. The table shows what each edition includes.
 
 | | ![APERTURE B1](https://img.shields.io/badge/APERTURE-B1-2878D0?style=flat-square&labelColor=2878D0) | ![JARVIS B2](https://img.shields.io/badge/JARVIS-B2-D6A32A?style=flat-square&labelColor=D6A32A) | ![LEGACY V3 B3](https://img.shields.io/badge/LEGACY_V3-B3-8756C5?style=flat-square&labelColor=8756C5) |
 |---|---|---|---|
@@ -139,30 +160,35 @@ Everything in JARVIS, built out for large organisations.
 
 **No price or allowance is published here.** DeepDrop Software Inc. sets them for each customer; your written agreement states the exact figures. No checkout page exists yet. Every paid offer is for **one year**.
 
----
+<a id="architecture"></a>
 
-## How the engine works
+## Architecture
 
 Every Node.js plugin system has the same flaw: **memory bloat**. Plugins load into RAM and stay there. Angel Armor answers with four immutable tiers. They are **engine components, not editions**, and all three editions share the design. **Four is the number of tiers, not cassettes.**
 
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/architecture-mobile.svg">
+  <img src="docs/architecture.svg" alt="Angel Armor four-tier diagram: client request, Platinum engine, Silver Cop admission, Gold Kernel route proof, Copper cassette, response and teardown, then the cassette lifecycle from cold to evicted">
+</picture>
+
 | Tier | Role | What it does |
 |---|---|---|
-| 💎 **Platinum Engine** | The immutable core | Your Express server, database and auth. Stays small and never loads plugin code directly. |
-| 🥇 **Gold Kernel** | The security elite | Proves the route table at boot. Refuses to start if a route is mounted outside the manifest. |
-| 🥈 **Silver Cop** | The traffic manager | Reads RSS, sheds traffic *before* body parsing, caps client slots and rate, triggers LIFO teardown. |
-| 🥉 **Copper Workers** | The business logic | The cassettes. Wake, work, sleep. No tracking code. |
-
-![Angel Armor four-tier diagram: client request, Platinum engine, Silver Cop admission, Gold Kernel route proof, Copper cassette, response and teardown, then the cassette lifecycle from cold to evicted](docs/architecture.svg)
+| **Platinum Engine** | The immutable core | Your Express server, database and auth. Stays small and never loads plugin code directly. |
+| **Gold Kernel** | The security elite | Proves the route table at boot. Refuses to start if a route is mounted outside the manifest. |
+| **Silver Cop** | The traffic manager | Reads RSS, sheds traffic *before* body parsing, caps client slots and rate, triggers LIFO teardown. |
+| **Copper Workers** | The business logic | The cassettes. Wake, work, sleep. No tracking code. |
 
 The full mapping, including what each tier is forbidden to do, is in [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ---
 
-## Engineering reference
+<a id="developer-reference"></a>
+
+## Developer reference
 
 The rest of this page is the working documentation for APERTURE: how to run it, extend it and measure it.
 
-## Cassettes are plugins
+### Cassettes are plugins
 
 The core (`src/`) is the player: routing, memory budget, shedding. It never changes. The cassettes (`src/cassettes/`, declared in `src/cassettes.ts`) are the tapes: business logic that loads on first use and stops costing memory when it sleeps. The UI (`packages/angel-armor-ui/`) is a cassette too.
 
@@ -172,7 +198,7 @@ The `jarvis` cassette shipped here is a **demonstration**: deterministic string 
 
 **Aperture Vault.** The production Harvey used in Aperture Vault is not in this repository and is **not** covered by the MIT License. It needs a commercial licence from DeepDrop Software Inc. Do not treat the demonstration cassette as the product, and do not assume that the Enterprise Harvey comes from this source tree.
 
-## What is actually enforced
+### What is actually enforced
 
 | Promise | Mechanism | Covered by |
 |---|---|---|
@@ -185,7 +211,7 @@ The `jarvis` cassette shipped here is a **demonstration**: deterministic string 
 
 `GET /health` is public. `GET /stats` and `GET /__aperture/proof` need `Authorization: Bearer $APERTURE_ADMIN_TOKEN`, else 404. Everything else must be declared in the manifest or boot is refused.
 
-## Quick start
+### Quick start
 
 ```bash
 npm install
@@ -206,7 +232,7 @@ curl -s localhost:3000/cassettes/ledger/invoices -H 'content-type: application/j
 
 Docker: `docker compose up --build` runs `deepdrop/aperture:1.0.0` with a read-only root, no capabilities, no privilege escalation, a 256-process limit and a 512 MiB memory cap. The demo GIF is not recorded yet; it will land at `docs/demo.gif`.
 
-## Writing a cassette
+### Writing a cassette
 
 A cassette is plain business logic: `handle`, an optional `teardown`, and a name.
 
@@ -248,7 +274,7 @@ export const cassetteManifest = {
 } as const;
 ```
 
-## Configuration
+### Configuration
 
 Options and environment variables set the same things. Code options win when both are present.
 
@@ -265,11 +291,11 @@ Options and environment variables set the same things. Code options win when bot
 
 Start from the committed template: `cp .env.example .env`. **No API keys are required.**
 
-## The UI cassette
+### The UI cassette
 
 [packages/angel-armor-ui](./packages/angel-armor-ui) ships as `@deepdrop/angel-armor-ui`: a portable React package with no database, no network calls and no imports from this engine. React and ReactDOM are its only peers. `npm run export:ui` writes `dist/angel-armor-ui-1.0.0.tar.gz`. Components: `Mascot` (idle, walk, celebrate), `WatchPager` (scroll-snap pager) and `MoneyRain` (canvas overlay).
 
-## Tests and benchmarks
+### Tests and benchmarks
 
 ```bash
 npm test              # build, then 53 tests across 8 files
@@ -282,7 +308,7 @@ On the 2 vCPU / 3.8 GiB dev VM (Node 26), 6,000 requests, 100 clients, cap 8: **
 
 <a id="premortem"></a>
 
-## Premortem — what can go wrong
+### Premortem — what can go wrong
 
 A premortem asks: *if this fails, why?* This is the honest list for APERTURE, kept in full.
 
@@ -294,7 +320,7 @@ A premortem asks: *if this fails, why?* This is the honest list for APERTURE, ke
 - **Express 4 only.** The proof reads Express 4's router shape and refuses to guess at another major.
 - **Single process.** The budget and cap are per instance; a cluster multiplies them.
 
-## Project layout
+### Project layout
 
 ```text
 src/platinum/engine.ts   wiring order: silver → core → body parser → gold
@@ -311,6 +337,8 @@ bench/                   bench/shed.js and bench/flood.js
 ARCHITECTURE.md          how the tiers fit together
 docs/EDITIONS.md         editions, capability matrix, JARVIS rename
 ```
+
+<p align="right"><sub><a href="#readme-top">Back to top ↑</a></sub></p>
 
 ---
 
@@ -329,6 +357,8 @@ docs/EDITIONS.md         editions, capability matrix, JARVIS rename
 
 **Contact:** licensing, trademark permission, security reports and commercial enquiries — **deepdropsoftware@gmail.com**. Forks are welcome, under a different name and without the trademarks.
 
----
+<p align="right"><sub><a href="#readme-top">Back to top ↑</a></sub></p>
+
+<p align="center"><img src="assets/storefront/family-rule.svg" width="100%" alt=""></p>
 
 <p align="center"><sub><b>Angel Armor Legacy™</b> · DeepDrop Software Inc. · APERTURE · JARVIS · LEGACY V3</sub></p>
