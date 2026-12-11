@@ -74,33 +74,9 @@ One family, three editions: **APERTURE** opens the architecture, **JARVIS** brin
 
 JARVIS and LEGACY V3 are described in the next sections at the level of product position only. They are not in this repository and they are not covered by the MIT licence.
 
-## 👑 The family at a glance
-
-**Angel Armor Legacy** is the software product family of DeepDrop Software Inc. Every edition in the family is built on the same design idea: a small, stable core that stays in memory, and plug-in pieces ("Cassettes") that wake up only when they are used and cost nothing while they sleep.
-
-The family has three editions. Each edition has its own audience, its own positioning and its own purpose. They are editions of one product family. They are not separate products.
-
-| | Edition | Position |
-|---|---|---|
-| **1** | **APERTURE** | Free and Open Source Edition |
-| **2** | **JARVIS** | Professional and Commercial Edition |
-| **3** | **LEGACY V3** | Premium and Enterprise Edition |
-
-**This repository is APERTURE.** Everything you can read, run, test and measure in this repository is the free and open-source edition. It is the first official release: **Angel Armor v1.0.0**, the first official release of the **Aperture Cassette Gateway Pattern**, part of Angel Armor Legacy.
-
-JARVIS and LEGACY V3 are described in the next sections at the level of product position only. They are not in this repository and they are not covered by the MIT licence.
-
 ---
 
 ## 🛡️ The three editions
-
-<!-- start:ed-thumb.txt -->
-<p align="center">
-  <a href="#edition-1--aperture--free-and-open-source"><img src="assets/storefront/aperture-logo.png" width="96" alt="APERTURE"></a>&nbsp;&nbsp;&nbsp;
-  <a href="#edition-2--jarvis--professional-and-commercial"><img src="assets/storefront/jarvis-logo.png" width="96" alt="JARVIS"></a>&nbsp;&nbsp;&nbsp;
-  <a href="#edition-3--legacy-v3--premium-and-enterprise"><img src="assets/storefront/legacy-v3-logo.png" width="96" alt="LEGACY V3"></a>
-</p>
-<!-- end:ed-thumb.txt -->
 
 <a id="edition-1--aperture--free-and-open-source"></a>
 
@@ -132,7 +108,7 @@ The rest of this README is the technical documentation of APERTURE.
 
 <!-- start:ed-logo-2.txt -->
 <p align="center">
-  <a href="assets/storefront/jarvis-logo.png"><img src="assets/storefront/jarvis-logo.png" width="260" alt="JARVIS edition logo"></a>
+  <a href="assets/storefront/jarvis-logo.png"><img src="assets/storefront/jarvis-logo.png" width="150" alt="JARVIS edition logo"></a>
 </p>
 <!-- end:ed-logo-2.txt -->
 
@@ -158,7 +134,7 @@ This README does not describe JARVIS features, because no implementation or docu
 
 <!-- start:ed-logo-3.txt -->
 <p align="center">
-  <a href="assets/storefront/legacy-v3-logo.png"><img src="assets/storefront/legacy-v3-logo.png" width="170" alt="LEGACY V3 edition logo"></a>
+  <a href="assets/storefront/legacy-v3-logo.png"><img src="assets/storefront/legacy-v3-logo.png" width="150" alt="LEGACY V3 edition logo"></a>
 </p>
 <!-- end:ed-logo-3.txt -->
 
@@ -182,17 +158,21 @@ This README does not advertise any JARVIS or LEGACY V3 capability as implemented
 
 ### Edition comparison
 
-| Edition | Position | Audience |
-|---|---|---|
-| **APERTURE** | Free / Open Source | Developers and users entering the Angel Armor ecosystem |
-| **JARVIS** | Professional / Commercial | Professional and commercial customers |
-| **LEGACY V3** | Premium / Enterprise | Premium and enterprise customers |
-
-| Edition | Licence | In this repository | Verified here |
+| Edition | Position | Licence | In this repository |
 |---|---|---|---|
-| **APERTURE** | MIT (code) + separate trademark notice | Yes — engine, UI Cassette, demos, tests, benchmarks | Yes — see [What is actually enforced](#enforced) |
-| **JARVIS** | Commercial, from DeepDrop Software Inc. | No | No — features to be confirmed |
-| **LEGACY V3** | Commercial, from DeepDrop Software Inc. | No | No — features to be confirmed |
+| **APERTURE** | Free / Open Source | MIT (code) + separate trademark notice | Yes — engine, UI Cassette, demos, tests, benchmarks |
+| **JARVIS** | Professional / Commercial | Commercial, from DeepDrop Software Inc. | No — features to be confirmed |
+| **LEGACY V3** | Premium / Enterprise | Commercial, from DeepDrop Software Inc. | No — features to be confirmed |
+
+### How to get each edition
+
+| Edition | Where to get it |
+|---|---|
+| **APERTURE** | This repository. Clone it, run `npm install`, `npm run build`, `npm start`. MIT licensed. |
+| **JARVIS** | Commercial edition of DeepDrop Software Inc. Contact **deepdropsoftware@gmail.com**. No price or purchase page is published yet. |
+| **LEGACY V3** | Commercial edition of DeepDrop Software Inc. Contact **deepdropsoftware@gmail.com**. No price or purchase page is published yet. |
+
+No download link, checkout or payment flow exists for JARVIS or LEGACY V3. This README does not imply one.
 
 **Why three editions:** APERTURE gives every developer the pattern and a working implementation at no cost. JARVIS gives commercial customers a professional relationship with the company. LEGACY V3 gives enterprise customers the top of the family. All three share the Angel Armor Legacy identity and the same architectural idea.
 
@@ -333,6 +313,8 @@ The three core routes are `GET /health`, `GET /stats` and `GET /__aperture/proof
 ## 🚀 Quick start
 
 <!-- ![Angel Armor Demo](./docs/demo.gif) -->
+
+### Status
 
 > 🎬 **Demo coming soon.** The screen capture isn't recorded yet — it will land at `docs/demo.gif`.
 
