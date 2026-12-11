@@ -121,7 +121,7 @@ JARVIS is a separate product, not APERTURE under another name.
 ### Compare the editions
 
 | | ![APERTURE B1](https://img.shields.io/badge/APERTURE-B1-2878D0?style=flat-square&labelColor=2878D0) | ![JARVIS B2](https://img.shields.io/badge/JARVIS-B2-D6A32A?style=flat-square&labelColor=D6A32A) | ![LEGACY V3 B3](https://img.shields.io/badge/LEGACY_V3-B3-8756C5?style=flat-square&labelColor=8756C5) |
-|---|---|---|
+|---|---|---|---|
 | **Position** | Free / Open Source | Professional / Commercial | Premium / Enterprise |
 | **Model** | Free, MIT licence | Annual subscription, 1 year | Annual subscription, 1 year |
 | **Status** | Implemented here | Company design, unverified here | Company design, unverified here |
