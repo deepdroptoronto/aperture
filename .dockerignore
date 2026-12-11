@@ -11,4 +11,6 @@ bench
 benchmarks
 packages
 docs
+private
+*.zip
 docker-compose.yml

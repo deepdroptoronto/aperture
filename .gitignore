@@ -4,3 +4,7 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Private Angel Armor Legacy materials (B1/B2/B3). Never commit or push.
+private/
+*.zip
