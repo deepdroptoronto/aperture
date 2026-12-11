@@ -49,19 +49,19 @@ The family has three editions. Each edition has its own audience, its own positi
     <td align="center" width="33%">
       <a href="#edition-1--aperture--free-and-open-source"><img src="assets/storefront/aperture-logo.png" width="150" alt="APERTURE edition logo"></a><br>
       <br>
-      <b>1. APERTURE</b><br>
+      <b>1. APERTURE — B1</b><br>
       <sub>Free and Open Source Edition</sub>
     </td>
     <td align="center" width="33%">
       <a href="#edition-2--jarvis--professional-and-commercial"><img src="assets/storefront/jarvis-logo.png" width="150" alt="JARVIS edition logo"></a><br>
       <br>
-      <b>2. JARVIS</b><br>
+      <b>2. JARVIS — B2</b><br>
       <sub>Professional and Commercial Edition</sub>
     </td>
     <td align="center" width="33%">
       <a href="#edition-3--legacy-v3--premium-and-enterprise"><img src="assets/storefront/legacy-v3-logo.png" width="150" alt="LEGACY V3 edition logo"></a><br>
       <br>
-      <b>3. LEGACY V3</b><br>
+      <b>3. LEGACY V3 — B3</b><br>
       <sub>Premium and Enterprise Edition</sub>
     </td>
   </tr>
@@ -77,6 +77,22 @@ JARVIS and LEGACY V3 are described in the next sections at the level of product 
 
 ## 🛡️ The three editions
 
+One company. One family. Three editions. The commercial names are **APERTURE**, **JARVIS** and **LEGACY V3**. The company also uses the short identifiers **B1**, **B2** and **B3** in its commercial documents, in this order.
+
+Every paid edition is an **annual subscription for one year**.
+
+### Which edition should I choose?
+
+| If you want to… | Choose |
+|---|---|
+| Read the pattern, run the gateway, write your own cassettes, and pay nothing | **APERTURE** — B1 |
+| Put Angel Armor into real projects, in more than one language, with a commercial relationship | **JARVIS** — B2 |
+| Cover an enterprise: the widest language support, the largest allowances, and DeepDiagnose Beta | **LEGACY V3** — B3 |
+
+**This repository is APERTURE.** Everything you can read, run, test and measure in this repository is the free and open-source edition. It is the first official release: **Angel Armor v1.0.0**, the first official release of the **Aperture Cassette Gateway Pattern**, part of Angel Armor Legacy.
+
+JARVIS and LEGACY V3 are described in this README at the level of the product offer. Their source code is not in this repository and is not covered by the MIT licence.
+
 <a id="edition-1--aperture--free-and-open-source"></a>
 
 <!-- start:ed-logo-1.txt -->
@@ -85,23 +101,28 @@ JARVIS and LEGACY V3 are described in the next sections at the level of product 
 </p>
 <!-- end:ed-logo-1.txt -->
 
-### 1. APERTURE — Free and Open Source Edition
+### 1. APERTURE — B1 — Free and Open Source Edition
 
-> **The accessible entry point into the Angel Armor architecture.** Free, open source, MIT licensed.
+> **The technical foundation of the family.** Free, open source, MIT licensed. Pay nothing, read everything.
 
-APERTURE is the free and open-source edition of Angel Armor Legacy. It is the technical foundation of the whole family: the pattern, the engine and a working reference implementation that any developer can read, run, fork and measure.
+APERTURE is the free and open-source edition of Angel Armor Legacy. It is the pattern, the engine and a working reference implementation that any developer can read, run, fork and measure.
 
-- **Technical foundation:** the **Aperture Cassette Gateway Pattern**. Four tiers (Platinum Engine, Gold Kernel, Silver Cop, Copper Workers) give a memory-bounded, lazily loaded plug-in system for Node.js. It runs on Express 4 and TypeScript, on Node 18 or newer.
-- **What you receive in this repository:**
-  - the engine: lazy cassette loading, module cache eviction, exactly-once LIFO teardown, traffic shedding before body parsing, and a boot-time route proof;
-  - two demo cassettes: `jarvis` (a deterministic, offline sales-draft mockup) and `ledger` (invoice totals with tax);
-  - the **UI Cassette**, `@deepdrop/angel-armor-ui`, a portable React package;
-  - 53 tests, two benchmark harnesses, an architecture document and a Docker image with a hardened compose file.
-- **Intended audience:** developers and users who enter the Angel Armor ecosystem. Teams that want to study the pattern, build their own cassettes, or run a small gateway at no licence cost.
-- **No API keys are required.** The open-source JARVIS cassette makes no model calls and no network requests.
-- **Release:** **Angel Armor v1.0.0** — the first official release of the Aperture Cassette Gateway Pattern, part of Angel Armor Legacy.
+**What APERTURE is:**
 
-The rest of this README is the technical documentation of APERTURE.
+- **Runtime: Node.js 18 or newer.** Express 4 and TypeScript, in one process. Nothing else is required. No API keys, no account, no network access at boot.
+- **Its own four-cassette system.** A **Cassette** is a plugin: a small, self-contained worker that declares its routes and loads only when a request wakes it. APERTURE has its own cassette runtime, its own cassette contract and its own demo cassettes (`jarvis`, `ledger`).
+- **Its own Gold and Silver kernels and its other cassette tiers.** The **Platinum Engine** wires the process, the **Gold Kernel** proves every route at boot, the **Silver Cop** sheds load before body parsing, and the **Copper Workers** are the cassettes themselves. All four tiers are implemented here and covered by tests.
+- **Its own benchmark.** APERTURE's performance evidence comes from APERTURE's own harness (`npm run bench`, `npm run bench:flood`) and is reported in [Benchmarks](#benchmarks). It is not JARVIS evidence and not LEGACY V3 evidence.
+- **Its own risk statement.** See [Premortem](#premortem) for the full, unedited list of what can go wrong in APERTURE, and for what the free edition does and does not expose you to.
+- **Freedom to build.** Within the MIT licence you can use, study, adapt, fork and redistribute APERTURE, including in commercial work of your own.
+
+**What APERTURE does not include:**
+
+- It does not include the JARVIS **project integration kit**.
+- It does not include the JARVIS **language bridge**.
+- It does not include commercial support, and it is not covered by a paid agreement.
+
+The rest of this README documents APERTURE.
 
 <a id="edition-2--jarvis--professional-and-commercial"></a>
 
@@ -111,23 +132,37 @@ The rest of this README is the technical documentation of APERTURE.
 </p>
 <!-- end:ed-logo-2.txt -->
 
-### 2. JARVIS — Professional and Commercial Edition
+### 2. JARVIS — B2 — Professional and Commercial Edition
 
-> **The professional and commercial edition of Angel Armor Legacy.** It sits between APERTURE and LEGACY V3.
+> **The professional edition, built for real projects.** One year. Your teams, your projects, your languages.
 
-JARVIS is the professional and commercial edition of Angel Armor Legacy. Its position is between the free APERTURE edition and the premium LEGACY V3 edition: more than the open-source edition provides, without the scope of the enterprise edition.
+JARVIS is the professional and commercial edition of Angel Armor Legacy. It stands between the free APERTURE edition and the premium LEGACY V3 edition. It is a separate product, not APERTURE under another name: it has its own cassette system, its own kernels, its own kit and its own commercial terms.
 
-- **Intended audience:** professional and commercial customers — organisations that run Angel Armor in production and need commercial support and commercial terms.
-- **Purpose:** to be the commercial step for teams that have started on APERTURE and need a paid relationship with DeepDrop Software Inc.
+**What JARVIS includes:**
 
-**Confirmed:** the name, the position and the audience, from the company. Commercial licensing and support are handled by DeepDrop Software Inc. (see [Licence and trademark](#licence); contact **deepdropsoftware@gmail.com**).
+- **Its own four-cassette plugin system.** A complete cassette runtime, built for production projects rather than for study.
+- **Its own Gold and Silver kernels, with higher capabilities than the APERTURE kernels.** The same four duties, implemented for commercial workloads.
+- **Its own Platinum and Copper cassette tiers.** The full stack, at the level that professional projects need.
+- **Its own benchmark and performance evidence.** JARVIS is measured with JARVIS's own harness. Those figures are separate from APERTURE's and are not reproduced here.
+- **Its own project integration kit.** A kit made to plug Angel Armor into your projects: the wiring, the conventions and the adapters that a team needs to put the gateway to work.
+- **A language bridge inside that kit.** The bridge lets services written in other languages talk to the cassette system, so a project does not have to be written in Node.js throughout.
+- **An annual commercial subscription**, for **one year**, from DeepDrop Software Inc.
+- **A stated allowance of connected projects and user seats.** The exact figures are set in your annual offer.
 
-**Requires confirmation — not yet verified, not yet documented:**
-- which features JARVIS contains and which APERTURE features they build on;
-- its pricing, licence terms and source or binary distribution model;
-- whether the production **JARVIS** (see [JARVIS](#jarvis)) belongs to this edition, or to LEGACY V3.
+**Integration kit and language bridge — not the same thing:**
 
-This README does not describe JARVIS features, because no implementation or documentation in this repository supports them.
+| | What it is | What it does |
+|---|---|---|
+| **Project integration kit** | The package of wiring, conventions and adapters | Tells your project how to mount, configure and call the gateway |
+| **Language bridge** | One component inside that kit | Lets services in **Rust**, **Python** and other supported languages call the cassette system |
+
+The kit is the whole; the bridge is one part of it. A project can use the kit without using the bridge, if every service is written in Node.js.
+
+**Languages:** the bridge supports **Rust** and **Python**, and other supported languages. The exact list is confirmed with your offer.
+
+**What you receive for the full subscription year:** the JARVIS cassette system, the Gold and Silver kernels, the Platinum and Copper tiers, the project integration kit with the language bridge, and the project and seat allowance stated in your agreement.
+
+> **Status of this description.** The JARVIS architecture above is the company's product design for the edition. Its source is not in this repository. No JARVIS cassette, kernel, kit, bridge or benchmark has been inspected or tested as part of this repository, and nothing here should be read as a test result for JARVIS.
 
 <a id="edition-3--legacy-v3--premium-and-enterprise"></a>
 
@@ -137,43 +172,74 @@ This README does not describe JARVIS features, because no implementation or docu
 </p>
 <!-- end:ed-logo-3.txt -->
 
-### 3. LEGACY V3 — Premium and Enterprise Edition
+### 3. LEGACY V3 — B3 — Premium and Enterprise Edition
 
-> **The premium and enterprise edition of Angel Armor Legacy.** The highest customer-facing edition of the family.
+> **The complete edition.** The JARVIS foundation, enterprise capability, the widest language support, and DeepDiagnose Beta at no extra charge.
 
-LEGACY V3 is the premium and enterprise customer edition of Angel Armor Legacy. It is the highest customer-facing edition in this product family.
+LEGACY V3 is the premium and enterprise edition of Angel Armor Legacy, and the highest edition in the family. It includes the JARVIS foundation and adds enterprise capability on top of it.
 
-- **Intended audience:** premium and enterprise customers — organisations that need the full commercial scope, at the top of the family.
-- **Purpose:** to be the premium edition for enterprise customers of DeepDrop Software Inc.
+**What LEGACY V3 includes:**
 
-**Confirmed:** the name, the position and the audience, from the company. The edition name is **LEGACY V3**. It is not named "Angel Armor Legacy V3".
+- **Its own enterprise capabilities and cassette architecture**, built on the JARVIS foundation and extended for enterprise deployment.
+- **Expanded language support**, wider than the JARVIS bridge. The exact list is confirmed with your offer.
+- **A larger project allowance** than JARVIS.
+- **A larger seat allowance** than JARVIS.
+- **Its own relevant performance and benchmark evidence**, measured with LEGACY V3's own harness. Those figures are separate from APERTURE's and JARVIS's.
+- **Its integration kit and language bridge**, in the enterprise configuration.
+- **An additional diagnostic cassette and package that works with DeepDiagnose.**
+- **An annual commercial subscription**, for **one year**, from DeepDrop Software Inc.
 
-**Requires confirmation — not yet verified, not yet documented:**
-- which features LEGACY V3 contains;
-- its enterprise capabilities, service levels, deployment model and licence terms;
-- which existing commercial components (such as **Aperture Vault**) belong to this edition.
+| 🩺 **DeepDiagnose Beta is included at no extra charge** |
+|:---|
+| Every LEGACY V3 annual subscription includes **DeepDiagnose Beta** as a companion. It is **part of the V3 subscription**, not a separate purchase and not an add-on that you buy later. |
+| DeepDiagnose is a **separate product with its own identity, source, repository and licence**. It is not merged into the APERTURE engine and it is not built into this repository. |
 
-This README does not advertise any JARVIS or LEGACY V3 capability as implemented, because this repository has no evidence of one.
+**What you receive for the full subscription year:** the LEGACY V3 enterprise cassette architecture, the integration kit and expanded language bridge, the larger project and seat allowances stated in your agreement, the diagnostic cassette and package for DeepDiagnose, and **DeepDiagnose Beta at no extra charge**.
+
+> **Status of this description.** The LEGACY V3 architecture above is the company's product design for the edition. Its source is not in this repository. No LEGACY V3 cassette, kit, bridge or benchmark, and no DeepDiagnose code, has been inspected or tested as part of this repository.
 
 ### Edition comparison
 
-| Edition | Position | Licence | In this repository |
+| | **APERTURE** — B1 | **JARVIS** — B2 | **LEGACY V3** — B3 |
 |---|---|---|---|
-| **APERTURE** | Free / Open Source | MIT (code) + separate trademark notice | Yes — engine, UI Cassette, demos, tests, benchmarks |
-| **JARVIS** | Professional / Commercial | Commercial, from DeepDrop Software Inc. | No — features to be confirmed |
-| **LEGACY V3** | Premium / Enterprise | Commercial, from DeepDrop Software Inc. | No — features to be confirmed |
+| **Position** | Free / Open Source | Professional / Commercial | Premium / Enterprise |
+| **Commercial model** | Free, MIT licence | Annual subscription | Annual subscription |
+| **Runtime** | Node.js 18 or newer | Node.js, plus bridged languages | Node.js, plus expanded bridged languages |
+| **Cassette system** | Its own four-cassette system | Its own four-cassette system | Enterprise cassette architecture |
+| **Gold and Silver kernels** | Its own | Its own, higher capability | Enterprise configuration |
+| **Platinum and Copper tiers** | Its own | Its own | Enterprise offering |
+| **Integration kit** | Not included | Included | Included |
+| **Language bridge** | Not included | Included — Rust, Python and other supported languages | Expanded support |
+| **DeepDiagnose Beta** | Not included | Not included unless separately purchased | **Included at no extra charge** |
+| **Benchmark evidence** | Its own, in this repository | Its own, separate | Its own, separate |
+| **Source in this repository** | Yes | No | No |
+
+### Commercial terms
+
+| Commercial information | **JARVIS** | **LEGACY V3** |
+|---|---|---|
+| **Subscription duration** | 1 year | 1 year |
+| **Annual price** | On request — see below | On request — see below |
+| **Projects included** | Stated in your annual offer | Larger allowance, stated in your annual offer |
+| **Seats included** | Stated in your annual offer | Larger allowance, stated in your annual offer |
+| **Cassette systems** | 4 | Enterprise offering |
+| **Integration kit** | Included | Included |
+| **Language bridge** | Included | Expanded support |
+| **DeepDiagnose Beta** | Not included unless separately purchased | **Included at no extra charge** |
+
+> **No price or allowance is published in this repository.** DeepDrop Software Inc. sets the annual price, the project allowance and the seat allowance for each customer. Ask for the current written offer; your agreement states the exact figures. This README does not quote a price it cannot confirm.
 
 ### How to get each edition
 
 | Edition | Where to get it |
 |---|---|
-| **APERTURE** | This repository. Clone it, run `npm install`, `npm run build`, `npm start`. MIT licensed. |
-| **JARVIS** | Commercial edition of DeepDrop Software Inc. Contact **deepdropsoftware@gmail.com**. No price or purchase page is published yet. |
-| **LEGACY V3** | Commercial edition of DeepDrop Software Inc. Contact **deepdropsoftware@gmail.com**. No price or purchase page is published yet. |
+| **APERTURE** — B1 | **Free, right here.** Clone this repository, run `npm install`, `npm run build`, `npm start`. MIT licensed. No sign-up and no payment. |
+| **JARVIS** — B2 | **Paid annual subscription.** Write to **deepdropsoftware@gmail.com** and ask for the JARVIS offer. You receive the current annual price, the project allowance and the seat allowance in writing. |
+| **LEGACY V3** — B3 | **Paid annual subscription, enterprise.** Write to **deepdropsoftware@gmail.com** and ask for the LEGACY V3 enterprise offer, including your project and seat allowances. DeepDiagnose Beta comes with it at no extra charge. |
 
-No download link, checkout or payment flow exists for JARVIS or LEGACY V3. This README does not imply one.
+No checkout page, payment link or download portal is published yet. This README does not imply one. Every paid offer is for **one year**.
 
-**Why three editions:** APERTURE gives every developer the pattern and a working implementation at no cost. JARVIS gives commercial customers a professional relationship with the company. LEGACY V3 gives enterprise customers the top of the family. All three share the Angel Armor Legacy identity and the same architectural idea.
+**Why three editions:** APERTURE gives every developer the pattern and a working implementation at no cost. JARVIS gives commercial customers a professional edition and a commercial relationship with the company. LEGACY V3 gives enterprise customers the top of the family, with the widest capability and DeepDiagnose Beta included. All three share the Angel Armor Legacy identity and the same architectural idea.
 
 ---
 
@@ -500,6 +566,8 @@ CI (`.github/workflows/ci.yml`) installs with `npm ci`, audits production depend
 
 ---
 
+<a id="benchmarks"></a>
+
 ## 📊 Benchmarks
 
 Measured on the 2 vCPU / 3.8 GiB dev VM (Node 26), 6,000 requests with 100 concurrent clients against an admission cap of 8: **1,298 admitted (200), 4,702 shed (503 concurrency), 78.4% shed rate**, peak in-flight 8, and server RSS 67.0 MiB baseline with a 80.9 MiB peak. Second run: 1,212 admitted, 4,788 shed, 79.8%, RSS 67.6 MiB baseline with a 79.1 MiB peak. Reproduce with `npm run bench:flood`; hardware, methodology and raw output are in [benchmarks/README.md](benchmarks/README.md).
@@ -508,7 +576,13 @@ The benchmark runs the gateway in a separate process, so the load generator's ow
 
 ---
 
-## ⚠️ Honest limits
+<a id="premortem"></a>
+
+## ⚠️ Premortem — what can go wrong
+
+A premortem asks one question before the work starts: *if this fails, why?* This is the honest list for APERTURE, kept in full. Read it before you deploy, and read it before you compare APERTURE with a paid edition.
+
+**Risk exposure of the free edition.** APERTURE carries no licence fee, no renewal date, no seat count and no vendor dependency. You hold the source, you run it yourself, and the MIT licence lets you change it or leave. The technical limits below still apply: they are properties of the design, not defects that a paid edition hides.
 
 - **Reclaim is GC-dependent.** Deleting the module from `require.cache` removes the gateway's last reference; the V8 heap decides when to hand the pages back. The tests assert eviction, not an instantaneous RSS drop.
 - **RSS is process-wide.** The budget includes V8 heap growth and buffers of requests already in flight. It is a load-shedding signal, not per-cassette accounting.
