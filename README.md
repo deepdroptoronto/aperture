@@ -71,7 +71,7 @@ One family, three editions: **APERTURE** opens the architecture, **JARVIS** brin
 
 **This repository is APERTURE.** Everything you can read, run, test and measure in this repository is the free and open-source edition. It is the first official release: **Angel Armor v1.0.0**, the first official release of the **Aperture Cassette Gateway Pattern**, part of Angel Armor Legacy.
 
-JARVIS and LEGACY V3 are described in the next sections at the level of product position only. They are not in this repository and they are not covered by the MIT licence.
+JARVIS and LEGACY V3 are described in the next sections at the level of the product offer. Their source is not in this repository and they are not covered by the MIT licence.
 
 ---
 
@@ -89,15 +89,11 @@ Every paid edition is an **annual subscription for one year**.
 | Put Angel Armor into real projects, in more than one language, with a commercial relationship | **JARVIS** — B2 |
 | Cover an enterprise: the widest language support, the largest allowances, and DeepDiagnose Beta | **LEGACY V3** — B3 |
 
-**This repository is APERTURE.** Everything you can read, run, test and measure in this repository is the free and open-source edition. It is the first official release: **Angel Armor v1.0.0**, the first official release of the **Aperture Cassette Gateway Pattern**, part of Angel Armor Legacy.
-
-JARVIS and LEGACY V3 are described in this README at the level of the product offer. Their source code is not in this repository and is not covered by the MIT licence.
-
 <a id="edition-1--aperture--free-and-open-source"></a>
 
 <!-- start:ed-logo-1.txt -->
 <p align="center">
-  <a href="assets/storefront/aperture-logo.png"><img src="assets/storefront/aperture-logo.png" width="150" alt="APERTURE edition logo"></a>
+  <a href="#quick-start"><img src="assets/storefront/aperture-logo.png" width="150" alt="APERTURE edition logo"></a>
 </p>
 <!-- end:ed-logo-1.txt -->
 
@@ -128,7 +124,7 @@ The rest of this README documents APERTURE.
 
 <!-- start:ed-logo-2.txt -->
 <p align="center">
-  <a href="assets/storefront/jarvis-logo.png"><img src="assets/storefront/jarvis-logo.png" width="150" alt="JARVIS edition logo"></a>
+  <a href="mailto:deepdropsoftware@gmail.com?subject=JARVIS%20annual%20subscription%20offer"><img src="assets/storefront/jarvis-logo.png" width="150" alt="JARVIS edition logo"></a>
 </p>
 <!-- end:ed-logo-2.txt -->
 
@@ -168,7 +164,7 @@ The kit is the whole; the bridge is one part of it. A project can use the kit wi
 
 <!-- start:ed-logo-3.txt -->
 <p align="center">
-  <a href="assets/storefront/legacy-v3-logo.png"><img src="assets/storefront/legacy-v3-logo.png" width="150" alt="LEGACY V3 edition logo"></a>
+  <a href="mailto:deepdropsoftware@gmail.com?subject=LEGACY%20V3%20enterprise%20subscription%20offer"><img src="assets/storefront/legacy-v3-logo.png" width="150" alt="LEGACY V3 edition logo"></a>
 </p>
 <!-- end:ed-logo-3.txt -->
 
@@ -374,6 +370,8 @@ A shed request stops at the Silver Cop: its body is never buffered or parsed. An
 The three core routes are `GET /health`, `GET /stats` and `GET /__aperture/proof`. `/health` is public; `/stats` and `/__aperture/proof` expose internal telemetry and require `Authorization: Bearer $APERTURE_ADMIN_TOKEN`, and are **disabled (404)** when that token is unset. Everything else must be declared in the manifest or boot is refused.
 
 ---
+
+<a id="quick-start"></a>
 
 ## 🚀 Quick start
 
@@ -621,11 +619,38 @@ docker-compose.yml     🐳 hardened local run
 
 <a id="licence"></a>
 
-## 📄 Licence and trademark
+## 📄 Licence, trademark and contact
 
-- **Licence:** the code is released under the [MIT License](./LICENSE). Copyright (c) 2026 DeepDrop Software Inc. Created by Angel Trejo Sotomayor.
+**Angel Armor Legacy** is a product family of **DeepDrop Software Inc.**: **APERTURE** (B1), **JARVIS** (B2) and **LEGACY V3** (B3).
+
+- **Licence (APERTURE):** the code in this repository is released under the [MIT License](./LICENSE). Copyright (c) 2026 DeepDrop Software Inc. Created by Angel Trejo Sotomayor.
 - **Trademarks:** the names "Angel Armor", "Aperture Cassette Gateway", "DeepDrop", "Platinum Engine", "Gold Kernel", "Silver Cop" and "Copper Worker" are common-law trademarks of DeepDrop Software Inc. The MIT License does not grant trademark rights. See [TRADEMARK.md](./TRADEMARK.md) for the mark rules.
-- **Commercial editions:** JARVIS and LEGACY V3 are the commercial editions of Angel Armor Legacy. They are not in this repository and are not covered by the MIT licence.
-- **Contact:** licensing, trademark permission and security enquiries: **deepdropsoftware@gmail.com**.
+- **Commercial editions:** JARVIS and LEGACY V3 are the commercial editions of Angel Armor Legacy. They are not in this repository and are not covered by the MIT licence. They are licensed for one year at a time.
+- **DeepDiagnose:** a separate product of DeepDrop Software Inc., with its own identity, source, repository and licence. It is not part of this repository and not covered by the MIT licence. DeepDiagnose Beta is included with a LEGACY V3 annual subscription at no extra charge.
 
-Forks are welcome, under a different name.
+### Where to get Angel Armor Legacy
+
+| Edition | How to get it |
+|---|---|
+| **APERTURE** — B1 | Free, in this repository. Start at [Quick start](#quick-start). MIT licensed. |
+| **JARVIS** — B2 | Annual commercial subscription. Write to **deepdropsoftware@gmail.com**. |
+| **LEGACY V3** — B3 | Annual enterprise subscription, with DeepDiagnose Beta included. Write to **deepdropsoftware@gmail.com**. |
+
+### Find your way around
+
+| | |
+|---|---|
+| **Repository** | [github.com/deepdroptoronto/aperture](https://github.com/deepdroptoronto/aperture) |
+| **Architecture** | [ARCHITECTURE.md](./ARCHITECTURE.md) |
+| **Editions and capabilities** | [docs/EDITIONS.md](./docs/EDITIONS.md) |
+| **Benchmarks and methodology** | [benchmarks/README.md](./benchmarks/README.md) |
+| **Trademark rules** | [TRADEMARK.md](./TRADEMARK.md) |
+| **Licence** | [LICENSE](./LICENSE) |
+
+**Contact:** licensing, trademark permission, security reports and commercial enquiries — **deepdropsoftware@gmail.com**.
+
+Forks are welcome, under a different name and without the trademarks.
+
+---
+
+<p align="center"><sub><b>Angel Armor Legacy™</b> · DeepDrop Software Inc. · APERTURE · JARVIS · LEGACY V3</sub></p>
