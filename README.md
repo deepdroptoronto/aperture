@@ -147,16 +147,16 @@ Everything in JARVIS, built out for large organisations.
 
 One architecture. The table shows what each edition includes.
 
-| | ![APERTURE B1](https://img.shields.io/badge/APERTURE-B1-2878D0?style=flat-square&labelColor=2878D0) | ![JARVIS B2](https://img.shields.io/badge/JARVIS-B2-D6A32A?style=flat-square&labelColor=D6A32A) | ![LEGACY V3 B3](https://img.shields.io/badge/LEGACY_V3-B3-8756C5?style=flat-square&labelColor=8756C5) |
-|---|---|---|---|
-| **Position** | Free / Open Source | Professional / Commercial | Premium / Enterprise |
-| **Model** | Free, MIT licence | Annual subscription, 1 year | Annual subscription, 1 year |
-| **Status** | Implemented here | Company design, unverified here | Company design, unverified here |
-| **Cassettes** | Plugin system; two demo cassettes | Its own four-cassette system | Enterprise cassette architecture |
-| **Kernels** | Its own Gold and Silver | Higher capability | Enterprise configuration |
-| **Kit and bridge** | Not included | Included; Rust, Python and others | Included; expanded languages |
-| **DeepDiagnose Beta** | No | Separate purchase | **Included at no extra charge** |
-| **Price and allowances** | Free; no vendor-imposed project or seat limit, subject to the MIT License | On request | On request; larger allowances |
+| Attribute | Editions |
+|---|---|
+| **Position** | **APERTURE** · Free / Open Source<br>**JARVIS** · Professional / Commercial<br>**LEGACY V3** · Premium / Enterprise |
+| **Model** | **APERTURE** · Free, MIT licence<br>**JARVIS** · Annual subscription, 1 year<br>**LEGACY V3** · Annual subscription, 1 year |
+| **Status** | **APERTURE** · Implemented here<br>**JARVIS** · Company design, unverified here<br>**LEGACY V3** · Company design, unverified here |
+| **Cassettes** | **APERTURE** · Plugin system; two demo cassettes<br>**JARVIS** · Its own four-cassette system<br>**LEGACY V3** · Enterprise cassette architecture |
+| **Kernels** | **APERTURE** · Its own Gold and Silver<br>**JARVIS** · Higher capability<br>**LEGACY V3** · Enterprise configuration |
+| **Kit and bridge** | **APERTURE** · Not included<br>**JARVIS** · Included; Rust, Python and others<br>**LEGACY V3** · Included; expanded languages |
+| **DeepDiagnose Beta** | **APERTURE** · No<br>**JARVIS** · Separate purchase<br>**LEGACY V3** · **Included at no extra charge** |
+| **Price and allowances** | **APERTURE** · Free; no vendor-imposed project or seat limit, subject to the MIT License<br>**JARVIS** · On request<br>**LEGACY V3** · On request; larger allowances |
 
 **No price or allowance is published here.** DeepDrop Software Inc. sets them for each customer; your written agreement states the exact figures. No checkout page exists yet. Every paid offer is for **one year**.
 
