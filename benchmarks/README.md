@@ -48,8 +48,8 @@ gateway in a **separate child process**:
 ### Why the cassette is a stand-in
 
 The flood targets [`bench/cassettes/sleepy.js`](../bench/cassettes/sleepy.js), a
-cassette with configurable latency, rather than the shipped Harvey cassette.
-Harvey answers instantly; with no service time the run becomes purely
+cassette with configurable latency, rather than the shipped JARVIS cassette.
+JARVIS answers instantly; with no service time the run becomes purely
 throughput-bound and nearly every request is admitted, which tests nothing about
 shedding. The 5 ms latency is what creates queueing pressure against 8 slots.
 The route shape (`POST`, JSON payload, single cassette) is identical.
@@ -190,6 +190,34 @@ slot count because requests complete and release slots as the pool drains. The
 decisive facts are that peak concurrency never rose above the client's share
 (2), the global cap was never the thing doing the shedding (0 global sheds), and
 two clients each kept their own share while both flooded (peak 4 = 2 + 2).
+
+## Re-run on Node 24 (reproducibility check)
+
+The table above was measured on Node 26.13.0. The same command was re-run on
+Node 24.22.1, on the same 2 vCPU / 3.8 GiB class of machine, with the default
+parameters (6,000 requests, 100 clients, cap 8, 5 ms latency):
+
+| Metric | Run A | Run B |
+|---|---|---|
+| Admitted (200) | 955 | 949 |
+| Shed (503, concurrency) | 5,045 | 5,051 |
+| Shed (503, memory) | 0 | 0 |
+| Shed rate | 84.1% | 84.2% |
+| Peak in-flight | 8 | 8 |
+| Server RSS baseline / peak | 68.4 / 91.4 MiB | 69.0 / 93.2 MiB |
+
+The shape is the same: the cap holds at 8, every refusal is a concurrency shed,
+and RSS stays far below the 224 MiB budget. The admitted count is lower than the
+Node 26 runs because the service rate per slot differs between Node versions and
+between machines. Treat the admitted/shed split as a property of the machine and
+the Node version, not as a fixed product number.
+
+## Unverified figures
+
+A figure of **3,343 admitted / 2,657 shed** has been quoted for the same 6,000
+request run. It is not in this repository: no script, commit, tag or document
+contains it, and it cannot be reproduced with the harness here. Do not publish it
+as a result of this project until a run produces it and the output is recorded.
 
 ## The command
 

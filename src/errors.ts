@@ -49,6 +49,9 @@ export class RouteOwnershipError extends ApertureError {
 /** The router shape cannot be introspected, so the proof would be a guess. Fail closed. */
 export class UnprovableRouteError extends ApertureError {}
 
+/** An edition was requested that this repository cannot build. Boot is refused. */
+export class EditionUnavailableError extends ApertureError {}
+
 /** A loaded module does not honour the cassette contract (name / create / handle). */
 export class CassetteContractError extends ApertureError {
   readonly cassette: string;

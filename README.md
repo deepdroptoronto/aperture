@@ -6,9 +6,12 @@
 
 **DeepDrop Software Inc. presents ANGEL ARMOR LEGACY**
 
+<!-- Family banner pending: place the approved file at
+     assets/storefront/family-banner.png and restore this block.
 <p align="center">
-  <img src="assets/storefront/family-banner.png" width="860" alt="Angel Armor Legacy family banner: the shield emblem, the line DeepDrop Software Inc. presents ANGEL ARMOR LEGACY, the line One Product Family. Three Powerful Editions., and the three edition logos with the categories Free / Open Source, Professional / Commercial and Premium / Enterprise">
+  <img src="assets/storefront/family-banner.png" width="860" alt="Angel Armor Legacy family banner">
 </p>
+-->
 
 <p align="center">
   <b>DeepDrop Software Inc. presents Angel Armor Legacy.</b><br>
@@ -116,11 +119,11 @@ APERTURE is the free and open-source edition of Angel Armor Legacy. It is the te
 - **Technical foundation:** the **Aperture Cassette Gateway Pattern**. Four tiers (Platinum Engine, Gold Kernel, Silver Cop, Copper Workers) give a memory-bounded, lazily loaded plug-in system for Node.js. It runs on Express 4 and TypeScript, on Node 18 or newer.
 - **What you receive in this repository:**
   - the engine: lazy cassette loading, module cache eviction, exactly-once LIFO teardown, traffic shedding before body parsing, and a boot-time route proof;
-  - two demo cassettes: `harvey` (a deterministic, offline sales-draft mockup) and `ledger` (invoice totals with tax);
+  - two demo cassettes: `jarvis` (a deterministic, offline sales-draft mockup) and `ledger` (invoice totals with tax);
   - the **UI Cassette**, `@deepdrop/angel-armor-ui`, a portable React package;
-  - 40 tests, two benchmark harnesses, an architecture document and a Docker image with a hardened compose file.
+  - 53 tests, two benchmark harnesses, an architecture document and a Docker image with a hardened compose file.
 - **Intended audience:** developers and users who enter the Angel Armor ecosystem. Teams that want to study the pattern, build their own cassettes, or run a small gateway at no licence cost.
-- **No API keys are required.** The open-source Harvey cassette makes no model calls and no network requests.
+- **No API keys are required.** The open-source JARVIS cassette makes no model calls and no network requests.
 - **Release:** **Angel Armor v1.0.0** — the first official release of the Aperture Cassette Gateway Pattern, part of Angel Armor Legacy.
 
 The rest of this README is the technical documentation of APERTURE.
@@ -147,7 +150,7 @@ JARVIS is the professional and commercial edition of Angel Armor Legacy. Its pos
 **Requires confirmation — not yet verified, not yet documented:**
 - which features JARVIS contains and which APERTURE features they build on;
 - its pricing, licence terms and source or binary distribution model;
-- whether the production **Harvey** (see [Harvey](#harvey)) belongs to this edition, or to LEGACY V3.
+- whether the production **JARVIS** (see [JARVIS](#jarvis)) belongs to this edition, or to LEGACY V3.
 
 This README does not describe JARVIS features, because no implementation or documentation in this repository supports them.
 
@@ -173,7 +176,7 @@ LEGACY V3 is the premium and enterprise customer edition of Angel Armor Legacy. 
 **Requires confirmation — not yet verified, not yet documented:**
 - which features LEGACY V3 contains;
 - its enterprise capabilities, service levels, deployment model and licence terms;
-- which existing commercial components (such as **Aperture Vault** and the production Harvey) belong to this edition.
+- which existing commercial components (such as **Aperture Vault**) belong to this edition.
 
 This README does not advertise any JARVIS or LEGACY V3 capability as implemented, because this repository has no evidence of one.
 
@@ -208,6 +211,7 @@ The sections that follow are the technical documentation of that implementation:
 - **[Architecture Deep Dive](ARCHITECTURE.md)** — how the four tiers fit together, what each one is allowed to do, and where every guarantee is enforced in code.
 - **[Benchmarks](benchmarks/README.md)** — the 6,000-request flood proof: hardware, methodology, raw output, and how to reproduce it with `npm run bench:flood`.
 - **[UI Cassette](packages/angel-armor-ui/README.md)** — components, props and purity guarantees of `@deepdrop/angel-armor-ui`.
+- **[Editions and capabilities](docs/EDITIONS.md)** — what each edition is, what this repository implements, and what is unverified or planned.
 - **[Trademark Notice](TRADEMARK.md)** — the Marks claimed by DeepDrop Software Inc. ("Angel Armor", "Aperture Cassette Gateway", "DeepDrop") and the terms for using them.
 - **[Environment template](.env.example)** — every variable the server reads, with defaults.
 
@@ -230,6 +234,8 @@ This repository is the working reference implementation: an Express gateway wher
 | 🥈 **Silver Cop** | The Traffic Manager | Decoupled Express middleware. Reads RSS memory, sheds traffic *before* body parsing, caps each client's slots and request rate, and triggers LIFO teardowns. |
 | 🥉 **Copper Workers** | The Business Logic | The plugins (Cassettes). Zero tracking code. Wake up → do the job → go to sleep. |
 
+These four tiers are internal engine components. They are **not** the three commercial editions: APERTURE, JARVIS and LEGACY V3 are product editions, and the tiers are shared by the engine.
+
 Each tier may only do what its metal stands for. The Platinum Engine wires the others in one fixed order. The Gold Kernel mounts every route and proves the finished route table before `listen()`. The Silver Cop decides which requests are admitted and never reads a body. The Copper Workers hold business logic and never touch the app or the router. The full mapping, including what each tier is forbidden to do, is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## 📼 Everything is a Cassette
@@ -238,7 +244,7 @@ The Angel Armor Legacy is built on a single philosophy: **Everything is a Casset
 
 - **The Core Engine** (`src/`) is the Walkman. It handles routing, memory budget, and traffic shedding. It never changes.
 - **The UI Cassette** (`packages/angel-armor-ui/`) is the dashboard. It is portable, dependency-free, and can be dropped into any React project.
-- **The Copper Workers** (`cassettes.ts`) are the plugins. They wake up, do their job, and go to sleep.
+- **The Copper Workers** (`src/cassettes/`, registered in `src/cassettes.ts`) are the plugins. They wake up, do their job, and go to sleep.
 
 This means you can mix and match functionality without ever rebuilding the core. The engine is stable. The Cassettes are infinite.
 
@@ -246,13 +252,15 @@ The separation is enforced, not only described: cassettes receive a request payl
 
 ---
 
-<a id="harvey"></a>
+<a id="jarvis"></a>
 
-### ⚖️ Harvey: open mockup vs. Enterprise
+### ⚖️ The JARVIS demo cassette
 
-The `harvey` cassette shipped in this repository is a **mockup**. It is deterministic string assembly: no model calls, no API keys, no network. It exists to demonstrate the Copper lifecycle — wake, work, sleep — not to sell anything.
+The `jarvis` cassette shipped in this repository is a **demonstration**. It is deterministic string assembly: no model calls, no API keys, no network. It exists to show the Copper lifecycle — wake, work, sleep — and to serve as a readable example of the cassette contract.
 
-The production Harvey used in **Aperture Vault** is not in this repository and is **not** covered by the MIT license. It requires a commercial license from DeepDrop Software Inc. Do not treat the mockup as the product, and do not assume the Enterprise Harvey can be obtained from this source tree.
+It is **not** the JARVIS edition. JARVIS is a commercial edition of DeepDrop Software Inc. and is not in this repository. No production AI integration, model provider or credential ships here.
+
+The cassette was renamed from `harvey` to `jarvis`. The route `POST /cassettes/jarvis/draft` is current. `POST /cassettes/harvey/draft` is still served as a deprecated alias and answers with `"cassette": "jarvis"`.
 
 Commercial licensing, trademark permission and security enquiries: **deepdropsoftware@gmail.com**.
 
@@ -291,7 +299,7 @@ Commercial licensing, trademark permission and security enquiries: **deepdropsof
  └───────────────────────────────┬──────────────────────────────┘
                                  ▼  SIGNED
  ┌──────────────────────────────────────────────────────────────┐
- │  🥉 COPPER WORKER  (e.g. Harvey — AI Sales Cassette)         │
+ │  🥉 COPPER WORKER  (e.g. JARVIS — demo cassette)            │
  │     handle(payload) → result                                 │
  └───────────────────────────────┬──────────────────────────────┘
                                  ▼
@@ -344,12 +352,12 @@ npm start
 ### Try the cassettes
 
 ```bash
-# The gateway wakes Harvey, drafts, and lets it fall idle again
-curl -s localhost:3000/cassettes/harvey/draft \
+# The gateway wakes JARVIS, drafts, and lets it fall idle again
+curl -s localhost:3000/cassettes/jarvis/draft \
   -H 'content-type: application/json' \
   -d '{"to":"dana@acme.test","company":"Acme Logistics","product":"Aperture","notes":"halving memory spend"}'
 
-# Harvey is warm, Ledger is still cold
+# JARVIS is warm, Ledger is still cold
 curl -s -H "Authorization: Bearer $APERTURE_ADMIN_TOKEN" localhost:3000/stats
 
 # Money math is a second cassette, loaded only when used
@@ -373,10 +381,10 @@ The compose file runs the image `deepdrop/aperture:1.0.0` with a read-only root 
 A cassette is plain business logic. There is no router, no middleware and no tracking code — only `handle`, an optional `teardown`, and a name.
 
 ```ts
-// src/cassettes/harvey.ts
+// src/cassettes/jarvis.ts
 import type { Cassette } from '../copper/types';
 
-export const cassette = 'harvey';
+export const cassette = 'jarvis';
 
 export interface Payload { to?: string; notes?: string }
 export interface Draft { to: string; subject: string; body: string }
@@ -402,9 +410,9 @@ export const cassetteManifest = {
   version: 1,
   cassettes: [
     {
-      name: 'harvey',                          // must equal the module's `cassette` export
-      moduleId: './cassettes/harvey',          // resolved against the runtime root
-      routes: [{ method: 'POST', path: '/cassettes/harvey/draft' }],
+      name: 'jarvis',                          // must equal the module's `cassette` export
+      moduleId: './cassettes/jarvis',          // resolved against the runtime root
+      routes: [{ method: 'POST', path: '/cassettes/jarvis/draft' }],
     },
   ],
 } as const;
@@ -454,7 +462,7 @@ const aperture = createAperture({
 
 ### Environment variables
 
-The server reads the variables below, documented in [`.env.example`](./.env.example). **No API keys are required**: the open-source Harvey cassette makes no model calls and no network requests.
+The server reads the variables below, documented in [`.env.example`](./.env.example). **No API keys are required**: the open-source JARVIS cassette makes no model calls and no network requests.
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -496,7 +504,7 @@ Build the distributable cassette with `npm run export:ui` — it validates the p
 npm test   # builds, then runs the suite with node --test
 ```
 
-The suite has **40 tests** across six files:
+The suite has **53 tests** across eight files:
 
 - `tests/boot.test.ts` — route proof: rogue routes, duplicate mounts, handler ownership, missing routes, unprovable routers, manifest validation.
 - `tests/silver.test.ts` — shed-before-parse, concurrency cap, LIFO reclaim under memory pressure, in-flight cassettes are spared.
@@ -504,6 +512,8 @@ The suite has **40 tests** across six files:
 - `tests/engine.test.ts` — the full four-tier request path, cold sibling cassettes, 404/502/500 mapping, boot-time misconfiguration.
 - `tests/fairness.test.ts` — per-client slot and rate fairness behind a spoofed `X-Forwarded-For`.
 - `tests/security.test.ts` — admin token protection and the disabled-by-default admin routes.
+- `tests/jarvis.test.ts` — the JARVIS demo cassette: determinism, tone, cache, teardown, no network access.
+- `tests/editions.test.ts` — the three editions, the implemented/commercial boundary, and the `/health` edition field.
 
 CI (`.github/workflows/ci.yml`) installs with `npm ci`, audits production dependencies, builds, runs the suite and the controlled benchmark, and verifies and exports the UI cassette, on Node 22 and Node 24.
 
@@ -537,14 +547,17 @@ src/
   silver/cop.ts        🥈 RSS + concurrency shedding, LIFO teardown trigger
   copper/loader.ts     🥉 lazy load, wake, sleep, exactly-once teardown
   copper/types.ts      🥉 the cassette contract
-  cassettes/           🥉 demo workers (harvey, ledger)
+  cassettes/           🥉 demo workers (jarvis, ledger)
+  cassettes.ts         the manifest: the only place a route is declared
   manifest.ts          manifest schema + validation
+  editions.ts          the three editions and what this repository can build
 packages/
   angel-armor-ui/      📦 the UI Cassette (@deepdrop/angel-armor-ui)
-tests/                 🧪 six test files, 40 tests
+tests/                 🧪 eight test files, 53 tests
 bench/                 📊 bench/shed.js and bench/flood.js
 benchmarks/            📊 methodology and measured results
 ARCHITECTURE.md        🏛️ how the tiers fit together
+docs/EDITIONS.md       🏷️ editions, capability matrix, JARVIS rename
 Dockerfile             🐳 three-stage production image
 docker-compose.yml     🐳 hardened local run
 ```
@@ -557,7 +570,7 @@ docker-compose.yml     🐳 hardened local run
 
 - **Licence:** the code is released under the [MIT License](./LICENSE). Copyright (c) 2026 DeepDrop Software Inc. Created by Angel Trejo Sotomayor.
 - **Trademarks:** the names "Angel Armor", "Aperture Cassette Gateway", "DeepDrop", "Platinum Engine", "Gold Kernel", "Silver Cop" and "Copper Worker" are common-law trademarks of DeepDrop Software Inc. The MIT License does not grant trademark rights. See [TRADEMARK.md](./TRADEMARK.md) for the mark rules.
-- **Commercial editions:** JARVIS and LEGACY V3 are the commercial editions of Angel Armor Legacy. They are not in this repository and are not covered by the MIT licence. The production Harvey used in Aperture Vault requires a commercial licence.
+- **Commercial editions:** JARVIS and LEGACY V3 are the commercial editions of Angel Armor Legacy. They are not in this repository and are not covered by the MIT licence.
 - **Contact:** licensing, trademark permission and security enquiries: **deepdropsoftware@gmail.com**.
 
 Forks are welcome, under a different name.

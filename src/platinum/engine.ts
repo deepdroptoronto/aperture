@@ -3,6 +3,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import path from 'node:path';
 import express, { type ErrorRequestHandler, type Express, type Request, type RequestHandler } from 'express';
 import { CassetteRuntime } from '../copper/loader';
+import { assertEditionImplemented, DEFAULT_EDITION, type EditionId } from '../editions';
 import { CassetteContractError } from '../errors';
 import { createKernel } from '../gold/kernel';
 import type { MountProof } from '../gold/proof';
@@ -11,6 +12,12 @@ import { createSilverCop, type ClientLimits, type SilverCop, type ShedEvent } fr
 
 export interface ApertureOptions {
   manifest: Manifest;
+  /**
+   * Product edition to build. Defaults to `aperture`, the only edition in this
+   * repository. `jarvis` and `legacy-v3` are commercial editions and throw
+   * `EditionUnavailableError` instead of starting with missing code.
+   */
+  edition?: EditionId;
   /** RSS ceiling in bytes. Default 224 MiB. */
   budgetBytes?: number;
   /** Max concurrent admitted requests. Default 64. */
@@ -94,6 +101,7 @@ function isBodyParseError(error: unknown): boolean {
 export function createAperture(options: ApertureOptions): Aperture {
   const startedAt = Date.now();
   const manifest = defineManifest(options.manifest);
+  const edition = assertEditionImplemented(options.edition ?? DEFAULT_EDITION);
 
   const runtime = new CassetteRuntime({
     rootDir: options.rootDir ?? path.resolve(__dirname, '..'),
@@ -134,7 +142,13 @@ export function createAperture(options: ApertureOptions): Aperture {
 
   const coreHandlers: Record<(typeof CORE_GET_ROUTES)[number], RequestHandler> = {
     '/health': (_req, res) => {
-      res.json({ status: 'ok', tier: 'platinum', uptimeMs: Date.now() - startedAt, pid: process.pid });
+      res.json({
+        status: 'ok',
+        tier: 'platinum',
+        edition: edition.id,
+        uptimeMs: Date.now() - startedAt,
+        pid: process.pid,
+      });
     },
     '/stats': (_req, res) => {
       res.json({

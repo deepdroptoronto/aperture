@@ -73,7 +73,8 @@ test('a valid bearer token unlocks stats and proof, with no-store', async (t) =>
 
   const proof = await fetch(`${harness.url}/__aperture/proof`, { headers: auth });
   assert.equal(proof.status, 200);
-  assert.equal(((await proof.json()) as { total: number }).total, 5);
+  // 3 core routes + 3 manifest routes (jarvis, the deprecated harvey alias, ledger).
+  assert.equal(((await proof.json()) as { total: number }).total, 6);
 
   // The scheme is matched case-insensitively, the token is not.
   const lower = await fetch(`${harness.url}/stats`, { headers: { authorization: `bearer ${ADMIN}` } });

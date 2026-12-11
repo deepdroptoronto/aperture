@@ -16,9 +16,13 @@ export type { Cassette, CassetteModule, CassetteRequest, HttpMethod, RouteSpec }
 export { cassetteNames, defineManifest, manifestRoutes, normalizePath, routeKey } from './manifest';
 export type { CassetteSpec, Manifest } from './manifest';
 
+export { assertEditionImplemented, DEFAULT_EDITION, EDITIONS, getEdition, isEditionId } from './editions';
+export type { Edition, EditionAvailability, EditionId } from './editions';
+
 export {
   ApertureError,
   CassetteContractError,
+  EditionUnavailableError,
   ManifestError,
   MissingRouteError,
   RogueRouteError,

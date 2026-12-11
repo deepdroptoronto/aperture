@@ -10,7 +10,7 @@ import { post, startAperture } from './helpers';
 const ADMIN = 'engine-test-admin-token';
 const auth = { authorization: `Bearer ${ADMIN}` };
 
-const harveyPath = require.resolve(path.join(__dirname, '..', 'src', 'cassettes', 'harvey.js'));
+const jarvisPath = require.resolve(path.join(__dirname, '..', 'src', 'cassettes', 'jarvis.js'));
 const ledgerPath = require.resolve(path.join(__dirname, '..', 'src', 'cassettes', 'ledger.js'));
 
 const draft = {
@@ -26,17 +26,19 @@ test('a request flows through all four tiers and wakes only the cassette it need
 
   const health = await fetch(`${harness.url}/health`);
   assert.equal(health.status, 200);
-  assert.equal(((await health.json()) as { tier: string }).tier, 'platinum');
-  assert.equal(require.cache[harveyPath], undefined, 'health must not load plugin code');
+  const healthBody = (await health.json()) as { tier: string; edition: string };
+  assert.equal(healthBody.tier, 'platinum');
+  assert.equal(healthBody.edition, 'aperture');
+  assert.equal(require.cache[jarvisPath], undefined, 'health must not load plugin code');
 
-  const response = await post(`${harness.url}/cassettes/harvey/draft`, draft);
+  const response = await post(`${harness.url}/cassettes/jarvis/draft`, draft);
   assert.equal(response.status, 200);
   const body = (await response.json()) as { cassette: string; result: { subject: string; body: string; draftedBy: string } };
-  assert.equal(body.cassette, 'harvey');
-  assert.equal(body.result.draftedBy, 'harvey');
+  assert.equal(body.cassette, 'jarvis');
+  assert.equal(body.result.draftedBy, 'jarvis');
   assert.match(body.result.subject, /Acme Logistics/);
   assert.match(body.result.body, /cutting memory spend in half/);
-  assert.ok(require.cache[harveyPath], 'harvey is loaded on first use');
+  assert.ok(require.cache[jarvisPath], 'jarvis is loaded on first use');
   assert.equal(require.cache[ledgerPath], undefined, 'other cassettes stay cold');
 
   const stats = (await (await fetch(`${harness.url}/stats`, { headers: auth })).json()) as {
@@ -46,7 +48,7 @@ test('a request flows through all four tiers and wakes only the cassette it need
   // The /stats request itself is admitted, so it is counted as in flight.
   assert.equal(stats.silver.inflight, 1);
   assert.equal(stats.runtime.wakes, 1);
-  assert.deepEqual(stats.runtime.warm, ['harvey']);
+  assert.deepEqual(stats.runtime.warm, ['jarvis']);
 
   const invoice = await post(`${harness.url}/cassettes/ledger/invoices`, {
     items: [
@@ -62,9 +64,20 @@ test('a request flows through all four tiers and wakes only the cassette it need
   assert.equal(totals.result.totalCents, 14_690);
 
   await harness.aperture.close();
-  assert.equal(require.cache[harveyPath], undefined, 'shutdown reclaims plugin modules');
+  assert.equal(require.cache[jarvisPath], undefined, 'shutdown reclaims plugin modules');
   assert.equal(require.cache[ledgerPath], undefined);
   assert.deepEqual(harness.aperture.runtime.warmCassettes(), []);
+});
+
+test('the deprecated harvey route still reaches the jarvis cassette', async (t) => {
+  const harness = await startAperture({ manifest: cassetteManifest, adminToken: ADMIN });
+  t.after(() => harness.close());
+
+  const response = await post(`${harness.url}/cassettes/harvey/draft`, draft);
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as { cassette: string; result: { draftedBy: string } };
+  assert.equal(body.cassette, 'jarvis', 'the alias answers as jarvis, not as a second cassette');
+  assert.equal(body.result.draftedBy, 'jarvis');
 });
 
 test('the boot proof covers core and manifest routes', async (t) => {
@@ -73,12 +86,13 @@ test('the boot proof covers core and manifest routes', async (t) => {
 
   assert.deepEqual(harness.aperture.proof.core, ['GET /health', 'GET /stats', 'GET /__aperture/proof']);
   assert.deepEqual(harness.aperture.proof.manifest, [
+    'POST /cassettes/jarvis/draft',
     'POST /cassettes/harvey/draft',
     'POST /cassettes/ledger/invoices',
   ]);
 
   const published = (await (await fetch(`${harness.url}/__aperture/proof`, { headers: auth })).json()) as { total: number };
-  assert.equal(published.total, 5);
+  assert.equal(published.total, 6);
 });
 
 test('unknown routes and wrong methods are 404s', async (t) => {
@@ -86,7 +100,7 @@ test('unknown routes and wrong methods are 404s', async (t) => {
   t.after(() => harness.close());
 
   assert.equal((await fetch(`${harness.url}/nope`)).status, 404);
-  assert.equal((await fetch(`${harness.url}/cassettes/harvey/draft`)).status, 404);
+  assert.equal((await fetch(`${harness.url}/cassettes/jarvis/draft`)).status, 404);
 });
 
 test('a cassette failure is reported generically', async (t) => {
@@ -118,7 +132,7 @@ test('boot-time configuration errors throw instead of listening', () => {
   const duplicate: Manifest = {
     version: 1,
     cassettes: [
-      { name: 'harvey', moduleId: './cassettes/harvey', routes: [{ method: 'POST', path: '/same' }] },
+      { name: 'jarvis', moduleId: './cassettes/jarvis', routes: [{ method: 'POST', path: '/same' }] },
       { name: 'ledger', moduleId: './cassettes/ledger', routes: [{ method: 'POST', path: '/same' }] },
     ],
   };
