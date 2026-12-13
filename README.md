@@ -16,15 +16,7 @@
 
 [![APERTURE — Free and Open Source](https://img.shields.io/badge/APERTURE-Free_%2F_Open_Source-2878D0?style=for-the-badge&labelColor=1b5597)](#edition-1--aperture--free-and-open-source) [![JARVIS — Professional and Commercial](https://img.shields.io/badge/JARVIS-Professional_%2F_Commercial-D6A32A?style=for-the-badge&labelColor=9c7520)](#edition-2--jarvis--professional-and-commercial) [![LEGACY V3 — Premium and Enterprise](https://img.shields.io/badge/LEGACY_V3-Premium_%2F_Enterprise-8756C5?style=for-the-badge&labelColor=5f3b91)](#edition-3--legacy-v3--premium-and-enterprise)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE) [![Trademark: DeepDrop Software](https://img.shields.io/badge/Trademark-DeepDrop%20Software-blue.svg)](./TRADEMARK.md) [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-brightgreen.svg)](https://github.com/deepdroptoronto/aperture/releases/tag/v1.0.0) ![Node 18+](https://img.shields.io/badge/Node-18%2B-339933?logo=node.js&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white) [![CI](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml)
-
-<p align="center">
-  <a href="#edition-1--aperture--free-and-open-source"><strong>Explore the editions »</strong></a>
-  &middot; <a href="#compare-the-editions">Compare</a>
-  &middot; <a href="#architecture">Architecture</a>
-  &middot; <a href="#quick-start">Quick start</a>
-  &middot; <a href="#licence">Licence</a>
-</p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE) [![CI](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/deepdroptoronto/aperture/actions/workflows/ci.yml)
 
 <sub><i>Open-sourced by DeepDrop Software Inc.</i></sub>
 
@@ -52,7 +44,7 @@
 
 All three editions share that design. They differ in licence, scale and support. **This repository is APERTURE**, the free, open-source implementation.
 
-> *"In the legend, the Saints don armor made of divine metals to protect the world from collapse. In Node.js, your server is under siege from memory bloat. **Angel Armor** is the divine armor for your application. It is built in four tiers, each with a sacred duty. The absolute law of the armor: a plugin you never woke up costs zero bytes."*
+> *"In the legend, the Saints don armor of divine metal. In Node.js, the siege is memory bloat. **Angel Armor** is that armor: four tiers, one law — a plugin you never woke costs zero bytes."*
 
 <p align="center"><img src="assets/storefront/family-rule.svg" width="100%" alt=""></p>
 
@@ -113,6 +105,10 @@ A separate product, not APERTURE under another name.
 
 > **Status.** Company product design. The JARVIS source is not in this repository, and nothing about it was inspected or tested here.
 
+**How to buy.** JARVIS is licensed for one year. Write to [deepdropsoftware@gmail.com](mailto:deepdropsoftware@gmail.com?subject=JARVIS%20licence) for terms, pricing and access.
+
+**The demo is not the edition.** The `jarvis` cassette shipped in this repository is a demonstration: deterministic string assembly, no model calls, no network, no credentials. It is **not** the JARVIS edition. It was renamed from `harvey`; `POST /cassettes/harvey/draft` still works as a deprecated alias and answers with `"cassette": "jarvis"`.
+
 <a id="edition-3--legacy-v3--premium-and-enterprise"></a>
 
 ## 3 · LEGACY V3
@@ -140,6 +136,8 @@ Everything in JARVIS, built out for large organisations.
 - **DeepDiagnose Beta included at no extra charge** — a separate product with its own source and licence.
 
 > **Status.** Company product design. The LEGACY V3 and DeepDiagnose source are not in this repository, and nothing about them was inspected or tested here.
+
+**How to buy.** LEGACY V3 is licensed for one year. Write to [deepdropsoftware@gmail.com](mailto:deepdropsoftware@gmail.com?subject=LEGACY%20V3%20licence) for terms, pricing and access.
 
 <a id="compare-the-editions"></a>
 
@@ -186,15 +184,13 @@ The full mapping, including what each tier is forbidden to do, is in [ARCHITECTU
 
 ## Developer reference
 
-The rest of this page is the working documentation for APERTURE: how to run it, extend it and measure it.
+The rest of this page is the working documentation for APERTURE: how to run it and measure it. The extension guide — writing a cassette, configuration and the project layout — is in [docs/DEVELOPER.md](./docs/DEVELOPER.md).
 
 ### Cassettes are plugins
 
 The core (`src/`) is the player: routing, memory budget, shedding. It never changes. The cassettes (`src/cassettes/`, declared in `src/cassettes.ts`) are the tapes: business logic that loads on first use and stops costing memory when it sleeps. The UI (`packages/angel-armor-ui/`) is a cassette too.
 
 Add or remove cassettes without rebuilding the core. The separation is enforced: a cassette receives a payload, never the Express app, and the UI package imports nothing from `src/`.
-
-The `jarvis` cassette shipped here is a **demonstration**: deterministic string assembly, no model calls, no network, no credentials. It is **not** the JARVIS edition. It was renamed from `harvey`; `POST /cassettes/harvey/draft` still works as a deprecated alias and answers with `"cassette": "jarvis"`.
 
 **Aperture Vault.** The production Harvey used in Aperture Vault is not in this repository and is **not** covered by the MIT License. It needs a commercial licence from DeepDrop Software Inc. Do not treat the demonstration cassette as the product, and do not assume that the Enterprise Harvey comes from this source tree.
 
@@ -230,66 +226,13 @@ curl -s localhost:3000/cassettes/ledger/invoices -H 'content-type: application/j
   -d '{"items":[{"description":"Seat","quantity":2,"unitPrice":15.5}],"taxRate":0.13}'
 ```
 
+<p align="center">
+  <img src="docs/storefront/live-stats.png" width="720" alt="Live GET /stats response from a running APERTURE instance: the jarvis cassette is warm and the ledger cassette is still cold">
+  <br>
+  <sub><i>Real <code>GET /stats</code> output from the instance above, after one cassette call. <code>jarvis</code> is warm; <code>ledger</code> is still cold.</i></sub>
+</p>
+
 Docker: `docker compose up --build` runs `deepdrop/aperture:1.0.0` with a read-only root, no capabilities, no privilege escalation, a 256-process limit and a 512 MiB memory cap. The demo GIF is not recorded yet; it will land at `docs/demo.gif`.
-
-### Writing a cassette
-
-A cassette is plain business logic: `handle`, an optional `teardown`, and a name.
-
-```ts
-// src/cassettes/jarvis.ts
-import type { Cassette } from '../copper/types';
-
-export const cassette = 'jarvis';
-
-export interface Payload { to?: string; notes?: string }
-export interface Draft { to: string; subject: string; body: string }
-
-export function create(): Cassette<Payload, Draft> {
-  const cache = new Map<string, Draft>(); // instance state is cheap to discard
-
-  return {
-    handle(payload) {
-      return { to: payload.to ?? 'there', subject: 'Aperture', body: payload.notes ?? '' };
-    },
-    teardown() {
-      cache.clear();
-    },
-  };
-}
-```
-
-Declare it in `src/cassettes.ts`. The manifest is the only place a route may be declared; a route that is not in it stops boot.
-
-```ts
-export const cassetteManifest = {
-  version: 1,
-  cassettes: [
-    {
-      name: 'jarvis',                          // must equal the module's `cassette` export
-      moduleId: './cassettes/jarvis',          // resolved against the runtime root
-      routes: [{ method: 'POST', path: '/cassettes/jarvis/draft' }],
-    },
-  ],
-} as const;
-```
-
-### Configuration
-
-Options and environment variables set the same things. Code options win when both are present.
-
-| Option | Variable | Default | Meaning |
-|---|---|---|---|
-| `budgetBytes` | `APERTURE_BUDGET_BYTES` | 224 MiB | RSS above this is shed with 503 |
-| `maxConcurrency` | `APERTURE_MAX_CONCURRENCY` | 64 | In-flight ceiling before shedding |
-| `clientLimits` | `APERTURE_CLIENT_CONCURRENCY` / `_RATE` / `_BURST` | 16 slots, 20 req/s, burst 40 | Per-IP fairness; `0` disables |
-| `trustProxy` | `APERTURE_TRUST_PROXY` | `false` | Express `trust proxy`; needed for `X-Forwarded-For` |
-| `idleMs` | — | disabled | Idle cassettes are torn down LIFO after this long |
-| `jsonLimit` | — | `1mb` | Body limit for admitted requests |
-| — | `PORT` | `3000` | Listen port |
-| — | `APERTURE_ADMIN_TOKEN` | unset | Bearer token for `/stats` and `/__aperture/proof`; unset disables both |
-
-Start from the committed template: `cp .env.example .env`. **No API keys are required.**
 
 ### The UI cassette
 
@@ -320,24 +263,6 @@ A premortem asks: *if this fails, why?* This is the honest list for APERTURE, ke
 - **Express 4 only.** The proof reads Express 4's router shape and refuses to guess at another major.
 - **Single process.** The budget and cap are per instance; a cluster multiplies them.
 
-### Project layout
-
-```text
-src/platinum/engine.ts   wiring order: silver → core → body parser → gold
-src/gold/proof.ts        router introspection + manifest proof
-src/gold/kernel.ts       the only code path that mounts a cassette route
-src/silver/cop.ts        RSS + concurrency shedding, LIFO teardown trigger
-src/copper/loader.ts     lazy load, wake, sleep, exactly-once teardown
-src/cassettes/           demo workers (jarvis, ledger)
-src/cassettes.ts         the manifest: the only place a route is declared
-src/editions.ts          the three editions and what this repository can build
-packages/angel-armor-ui/ the UI cassette
-tests/                   8 test files, 53 tests
-bench/                   bench/shed.js and bench/flood.js
-ARCHITECTURE.md          how the tiers fit together
-docs/EDITIONS.md         editions, capability matrix, JARVIS rename
-```
-
 <p align="right"><sub><a href="#readme-top">Back to top ↑</a></sub></p>
 
 ---
@@ -353,7 +278,7 @@ docs/EDITIONS.md         editions, capability matrix, JARVIS rename
 - **Commercial editions:** JARVIS and LEGACY V3 are the commercial editions of Angel Armor Legacy. They are not in this repository and are not covered by the MIT licence. They are licensed for one year at a time.
 - **DeepDiagnose:** a separate product of DeepDrop Software Inc., with its own identity, source, repository and licence. DeepDiagnose Beta is included with a LEGACY V3 annual subscription at no extra charge.
 
-**Documentation:** [Architecture](./ARCHITECTURE.md) · [Editions](./docs/EDITIONS.md) · [Benchmarks](./benchmarks/README.md) · [UI cassette](./packages/angel-armor-ui/README.md) · [Trademark](./TRADEMARK.md) · [Licence](./LICENSE)
+**Documentation:** [Architecture](./ARCHITECTURE.md) · [Editions](./docs/EDITIONS.md) · [Developer guide](./docs/DEVELOPER.md) · [Benchmarks](./benchmarks/README.md) · [UI cassette](./packages/angel-armor-ui/README.md) · [Trademark](./TRADEMARK.md) · [Licence](./LICENSE)
 
 **Contact:** licensing, trademark permission, security reports and commercial enquiries — **deepdropsoftware@gmail.com**. Forks are welcome, under a different name and without the trademarks.
 
