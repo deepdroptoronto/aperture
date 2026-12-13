@@ -234,7 +234,13 @@ curl -s localhost:3000/cassettes/ledger/invoices -H 'content-type: application/j
   <sub><i>Real <code>GET /stats</code> output from the instance above, after one cassette call. <code>jarvis</code> is warm; <code>ledger</code> is still cold.</i></sub>
 </p>
 
-Docker: `docker compose up --build` runs `deepdrop/aperture:1.0.0` with a read-only root, no capabilities, no privilege escalation, a 256-process limit and a 512 MiB memory cap. The demo GIF is not recorded yet; it will land at `docs/demo.gif`.
+Docker: `docker compose up --build` runs `deepdrop/aperture:1.0.0` with a read-only root, no capabilities, no privilege escalation, a 256-process limit and a 512 MiB memory cap.
+
+<p align="center">
+  <img src="docs/demo.gif" width="720" alt="Terminal demo: npm start proves six routes, the jarvis cassette answers a draft request, and /stats shows jarvis warm with wakes 1">
+  <br>
+  <sub><i>Real terminal session: the <code>jarvis</code> cassette answers, then <code>/stats</code> shows it warm.</i></sub>
+</p>
 
 ### The UI cassette
 
