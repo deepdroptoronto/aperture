@@ -58,7 +58,7 @@ Options and environment variables set the same things. Code options win when bot
 | `maxConcurrency` | `APERTURE_MAX_CONCURRENCY` | 64 | In-flight ceiling before shedding |
 | `clientLimits` | `APERTURE_CLIENT_CONCURRENCY` / `_RATE` / `_BURST` | 16 slots, 20 req/s, burst 40 | Per-IP fairness; `0` disables |
 | `trustProxy` | `APERTURE_TRUST_PROXY` | `false` | Express `trust proxy`; needed for `X-Forwarded-For` |
-| `idleMs` | — | disabled | Idle cassettes are torn down LIFO after this long |
+| `idleMs` | — | 60 s in `npm start`; disabled in the library | Idle cassettes are torn down LIFO after this long |
 | `jsonLimit` | — | `1mb` | Body limit for admitted requests |
 | — | `PORT` | `3000` | Listen port |
 | — | `APERTURE_ADMIN_TOKEN` | unset | Bearer token for `/stats` and `/__aperture/proof`; unset disables both |
