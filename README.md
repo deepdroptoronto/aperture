@@ -205,21 +205,23 @@ Add or remove cassettes without rebuilding the core. The separation is enforced:
 | Shedding happens before body parsing | The Silver Cop is mounted above `express.json()` | `tests/silver.test.ts` |
 | Rogue routes cannot boot | The Gold Kernel proves the live router against the manifest, including handler ownership | `tests/boot.test.ts` |
 
-`GET /health` is public. `GET /stats` and `GET /__aperture/proof` need `Authorization: Bearer $APERTURE_ADMIN_TOKEN`, else 404. Everything else must be declared in the manifest or boot is refused.
+`GET /health` is public. `GET /stats` and `GET /__aperture/proof` need `Authorization: Bearer $APERTURE_ADMIN_TOKEN`: with no token set they return 404, and a wrong token returns 401. Everything else must be declared in the manifest or boot is refused.
 
 ### Quick start
 
 ```bash
 npm install
 npm run build
-npm start
+
+# Local admin token for the /stats call below; use a long random value elsewhere
+APERTURE_ADMIN_TOKEN=local-dev-token npm start
 ```
 
 ```bash
 # Wake the demo cassette, then check that Ledger is still cold
 curl -s localhost:3000/cassettes/jarvis/draft -H 'content-type: application/json' \
   -d '{"to":"dana@acme.test","company":"Acme Logistics","product":"Aperture","notes":"halving memory spend"}'
-curl -s -H "Authorization: Bearer $APERTURE_ADMIN_TOKEN" localhost:3000/stats
+curl -s -H "Authorization: Bearer local-dev-token" localhost:3000/stats
 
 # A second cassette loads only when used
 curl -s localhost:3000/cassettes/ledger/invoices -H 'content-type: application/json' \

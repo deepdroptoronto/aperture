@@ -63,7 +63,7 @@ Options and environment variables set the same things. Code options win when bot
 | — | `PORT` | `3000` | Listen port |
 | — | `APERTURE_ADMIN_TOKEN` | unset | Bearer token for `/stats` and `/__aperture/proof`; unset disables both |
 
-Start from the committed template: `cp .env.example .env`. **No API keys are required.**
+Docker Compose reads `.env`: `cp .env.example .env`. The `npm start` path reads the shell environment. **No API keys are required.**
 
 ## Project layout
 
