@@ -22,7 +22,7 @@
 
 </div>
 
-<details>
+<details open>
 <summary><b>Contents</b></summary>
 
 - [The family](#family)
